@@ -16,7 +16,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GIB_BITS = 8 * 2**30
 AIR_RHO, AIR_CP, AIR_K = 1.15, 1007.0, 0.027
-FULL_LINKS = 6
 PD_TIERS = [(100, 20), (140, 28), (180, 36), (240, 48)]
 
 
@@ -45,18 +44,31 @@ def l3_w(v, gib):
     return gib * GIB_BITS * v["sram_on_pw_bit"] * 1e-12
 
 
+def dies_in(spec, package):
+    return {k: d for k, d in spec["dies"].items() if d["package"] == package}
+
+
+def drive_count(spec):
+    return sum(d["name"] == "NVMe drive" for d in spec["lanes"]["devices"])
+
+
+def full_link_gbs(spec, v):
+    """Every link as wired, both directions."""
+    return sum(k["width"] for k in spec["lanes"]["links"]) / 16 * 2 * v["link_gbs_each_way"]
+
+
 def mode_power(spec, v, name):
     m = spec["modes"][name]
     awake = len(m["awake"])
     memory = (mem_w(v, m["mem_gbs"]) + awake * v["mem_awake_w"]
               + (len(spec["dies"]) - awake) * v["mem_selfrefresh_w"])
-    links = link_w(v, m["link_gbs"])
+    links = link_w(v, m["link_gbs"]) + m["links_on"] * v["link_on_w"]
     l3 = l3_w(v, m["l3_gib"])
     if m["logic"] == "fill":
         logic = max(0.0, v["package_sustained_w"] - memory - links - l3)
     else:
         logic = sum(m["logic"].values())
-    n = len(spec["dies"])
+    n = drive_count(spec)
     drives = n * (m["drives"] * v["drive_active_w"] + (1 - m["drives"]) * v["drive_idle_w"])
     package = logic + l3 + memory + links
     load = package + drives + m["display"] + m["other"]
@@ -91,9 +103,12 @@ def skin_c(v, heatsink, ambient):
 
 
 def junction_c(spec, v, watts, hot_die_w, heatsink):
-    """Worst case: hot_die_w on the smallest die."""
-    area_cm2 = min(d["area_mm2"][0] for d in spec["dies"].values()) / 100
-    return heatsink + watts * v["vc_k_w"] + hot_die_w * v["die_k_cm2_w"] / area_cm2
+    """Worst case: hot_die_w on the smallest package 1 die, or a package 2 die at its cap."""
+    rise = 0.0
+    for package, die_w in ((1, hot_die_w), (2, min(hot_die_w, v["p2_die_max_w"]))):
+        area_cm2 = min(d["area_mm2"][0] for d in dies_in(spec, package).values()) / 100
+        rise = max(rise, die_w * v["die_k_cm2_w"] / area_cm2)
+    return heatsink + watts * v["vc_k_w"] + rise
 
 
 def thermal(spec, v, watts, ambient, flow, hot_share=0.6):
@@ -137,7 +152,9 @@ def electrical(spec, v):
     return dict(full=full, adapter=adapter, tier=tier, pack_v=pack_v,
                 pack_ah=v["battery_wh"] / pack_v,
                 c_rate=full / v["battery_wh"], rail_a=rail_a,
-                phases=math.ceil(rail_a / v["phase_a"]))
+                phases=math.ceil(rail_a / v["phase_a"]),
+                p2_rail_a=v["p2_die_max_w"] / v["core_v"],
+                p2_phases=math.ceil(v["p2_die_max_w"] / v["core_v"] / v["phase_a"]))
 
 
 def lanes_used(spec):
@@ -150,9 +167,10 @@ def lanes_used(spec):
     return used
 
 
-def panel_gbit_s(v):
+def pixel_clock_mhz(v):
+    """BWGFGPU sends one pixel per clock, 8 bits per colour."""
     w, h = v["display_px"]
-    return w * h * v["display_hz"] * 30 * 1.1 / 1e9  # 30 bit colour, 10% blanking
+    return w * h * v["display_hz"] * v["blanking"] / 1e6
 
 
 # ---------------------------------------------------------------- mechanical
@@ -181,7 +199,7 @@ def mechanical(spec, v):
     room_wh = batt["w"] * batt["h"] * batt_h / 1e6 * v["battery_wh_l"]
     mass = sum(g for _, g in spec["mass_g"]) + v["battery_wh"] / v["battery_wh_kg"] * 1000
     return dict(columns=cols, base=base, total=base + cols["Lid"], battery_room_wh=room_wh,
-                mass_g=mass, die_area=[sum(d["area_mm2"][i] for d in spec["dies"].values()) for i in (0, 1)])
+                mass_g=mass, die_area={p: [sum(d["area_mm2"][i] for d in dies_in(spec, p).values()) for i in (0, 1)] for p in (1, 2)})
 
 
 # ---------------------------------------------------------------- design rules
@@ -189,7 +207,9 @@ def checks(spec, v):
     e, m = electrical(spec, v), mechanical(spec, v)
     t = thermal(spec, v, v["package_sustained_w"], 25, v["air_flow_max_l_s"])
     lanes = lanes_used(spec)
-    pkg = part(spec, "Package")
+    pkg = {p: part(spec, f"Package {p}") for p in (1, 2)}
+    limit = {d: v["die_lanes"] if x["package"] == 1 else v["p2_die_lanes"] for d, x in spec["dies"].items()}
+    pixel = pixel_clock_mhz(v)
     mods = [p for p in spec["parts"] if p["group"] == "mem"]
     light = mode_power(spec, v, "Web and documents")
     bat = v["battery_wh"]
@@ -198,11 +218,20 @@ def checks(spec, v):
         ("Battery fits its bay", m["battery_room_wh"] >= bat, f"room for {m['battery_room_wh']:.0f} Wh"),
         ("No parts overlap or leave the case", not overlaps(spec), f"{len(spec['parts'])} parts placed"),
         ("Memory bays match the module size",
-         len(mods) == 4 and all(sorted([p["w"], p["h"]]) == sorted(v["module_mm"]) for p in mods), "4 bays"),
-        ("Four dies fit on the package", m["die_area"][1] <= 0.6 * pkg["w"] * pkg["h"],
-         f"{m['die_area'][0]:,}-{m['die_area'][1]:,} mm2 on {pkg['w'] * pkg['h']:,.0f} mm2"),
-        ("No die uses more than 52 PCIe lanes", max(lanes.values()) <= v["die_lanes"],
-         ", ".join(f"{k} {n}" for k, n in lanes.items())),
+         len(mods) == len(spec["dies"]) and all(sorted([p["w"], p["h"]]) == sorted(v["module_mm"]) for p in mods),
+         f"{len(mods)} bays"),
+        ("Memory is still 256 GB in all", v["memory_per_die_gb"] * len(spec["dies"]) == 256,
+         f"{len(spec['dies'])} x {v['memory_per_die_gb']} GB"),
+        ("Each package holds its four dies",
+         all(m["die_area"][p][1] <= 0.6 * k["w"] * k["h"] for p, k in pkg.items()),
+         "; ".join(f"{m['die_area'][p][0]:,}-{m['die_area'][p][1]:,} mm2 on {k['w'] * k['h']:,.0f} mm2" for p, k in pkg.items())),
+        ("No die uses more PCIe lanes than it has", all(n <= limit[d] for d, n in lanes.items()),
+         ", ".join(f"{d} {n}/{limit[d]}" for d, n in lanes.items())),
+        ("Only BWGFGPU dies drive screens",
+         all(spec["dies"][o["die"]]["name"].startswith("BWGFGPU") for o in spec["screens"]),
+         ", ".join(f"{o['name']}: {o['die']}" for o in spec["screens"])),
+        ("Built-in screen fits BWGFGPU's one-pixel-per-clock output", pixel <= v["tmds_max_mhz"],
+         f"{pixel:.0f} of {v['tmds_max_mhz']} MHz"),
         ("60 W sustained at 25 C: chip below 95 C", t["junction"] <= v["tj_max_c"], f"{t['junction']:.0f} C"),
         ("60 W sustained at 25 C: underside at or below 48 C", t["skin"] <= v["ts_max_c"], f"{t['skin']:.1f} C"),
         ("One USB-C charger runs and charges it", e["tier"] is not None,
@@ -241,7 +270,7 @@ def report(spec):
     e, m = electrical(spec, v), mechanical(spec, v)
     L = ["# Calculated results", "",
          "Generated by `python3 tools/laptop_calc.py --write`; do not edit by hand. These are estimates,",
-         "not measurements: no BriansBonerCores die has been manufactured.", "", "## Design rules", "",
+         "not measurements: none of the eight dies has been manufactured.", "", "## Design rules", "",
          "| Rule | Result | Value |", "|---|---|---|"]
     L += [f"| {n} | {'pass' if ok else '**FAIL**'} | {d} |" for n, ok, d in checks(spec, v)]
     L += ["", "## Power and battery life", "",
@@ -253,15 +282,16 @@ def report(spec):
         life = f"{p['hours'] / 24:.0f} days" if p["hours"] > 72 else f"{p['hours']:.1f} h"
         L.append(f"| {name} | " + " | ".join(f"{p[k]:.1f}" for k in
                  ("logic", "l3", "memory", "links", "drives", "display", "other", "supply")) + f" | {life} |")
-    full_links = link_w(v, FULL_LINKS * 2 * v["link_gbs_each_way"])
-    full_mem = 4 * mem_w(v, mem_bandwidth_gbs(v))
+    n_die, link_gbs = len(spec["dies"]), full_link_gbs(spec, v)
+    full_links = link_w(v, link_gbs)
+    full_mem = n_die * mem_w(v, mem_bandwidth_gbs(v))
     L += ["", "## What full-speed I/O would cost", "",
           "| | Bandwidth | Power |", "|---|---|---|",
-          f"| All six die-to-die links at x16, both ways | {FULL_LINKS * 2 * v['link_gbs_each_way']:,} GB/s | {full_links:.0f} W |",
-          f"| All four memory modules | {4 * mem_bandwidth_gbs(v):.0f} GB/s ({mem_bandwidth_gbs(v):.0f} per die) | {full_mem:.0f} W |",
-          f"| Together | | **{full_links + full_mem:.0f} W** of a {v['package_sustained_w']} W package |",
+          f"| All {len(spec['lanes']['links'])} links between dies as wired, both ways | {link_gbs:,.0f} GB/s | {full_links:.0f} W |",
+          f"| All {n_die} memory modules | {n_die * mem_bandwidth_gbs(v):,.0f} GB/s ({mem_bandwidth_gbs(v):.0f} per die) | {full_mem:.0f} W |",
+          f"| Together | | **{full_links + full_mem:.0f} W** of a {v['package_sustained_w']} W budget |",
           "", "## Heat", "",
-          "Largest package power that can run forever, by room temperature:", "",
+          "Largest power, both packages together, that can run forever, by room temperature:", "",
           "| Room | Fans full | Fans quiet |", "|---|---|---|"]
     for amb in (20, 25, 30, 35):
         L.append(f"| {amb} C | {max_package_w(spec, v, amb, v['air_flow_max_l_s']):.0f} W "
@@ -275,10 +305,11 @@ def report(spec):
           "", "## Electrical", "",
           f"- Battery: {v['battery_series']} cells in series, {e['pack_v']:.1f} V, {e['pack_ah']:.2f} Ah.",
           f"- Full load plus {v['charge_w']} W of charging: {e['adapter']:.0f} W, so a {e['tier'][0]} W USB-C charger ({e['tier'][1]} V, 5 A).",
-          f"- Core supply: one die in a burst can draw {e['rail_a']:.0f} A, which needs {e['phases']} regulator phases. Four die rails: {4 * e['phases']} phases.",
-          f"- Built-in screen signal: {panel_gbit_s(v):.1f} Gbit/s.",
+          f"- Core supply: one die in a burst can draw {e['rail_a']:.0f} A, which needs {e['phases']} regulator phases. Package 1's four rails: {4 * e['phases']} phases.",
+          f"- A package 2 die draws at most {e['p2_rail_a']:.0f} A: {e['p2_phases']} phases, {4 * e['p2_phases']} for the four.",
+          f"- Built-in screen: {pixel_clock_mhz(v):.0f} MHz pixel clock, 24-bit colour.",
           "", "## Size and weight", "",
-          f"- {v['base_w_mm']} x {v['base_d_mm']} x {m['total']:.1f} mm closed (base {m['base']:.1f}, lid {m['columns']['Lid']:.1f}).",
+          f"- {v['base_w_mm']} x {v['base_d_mm']} x {m['total']:.1f} mm closed (base {m['base']:.1f}, lid {m['columns']['Lid']:.1f}, lid depth {v['lid_d_mm']}).",
           f"- About {m['mass_g'] / 1000:.2f} kg.", "",
           "| Height stack | mm |", "|---|---|"]
     L += [f"| {k} | {h:.1f} |" for k, h in m["columns"].items()]

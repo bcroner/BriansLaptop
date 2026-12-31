@@ -1,48 +1,64 @@
-# BriansLaptop specification v0.1
+# BriansLaptop specification v0.2
 
 Calculated values come from [RESULTS.md](RESULTS.md). Source numbers (S1 and so on) are listed at the end.
 
 ## 1. Processor
 
-One BriansBonerCores mobile package, as defined in
-[PACKAGE.md](https://github.com/bcroner/BriansBonerCores/blob/main/docs/PACKAGE.md).
+Two packages of four dies. Each die links to the other three in its package, and one link joins the packages.
 
-| Die | Job in the laptop | When it is on |
-|---|---|---|
-| BriansRISCV-256 | Boots Linux, runs applications | Always; normally 8 of 256 cores |
-| BriansArch, 256 groups | Draws the desktop, plays video, runs AGSI programs | Whenever the screen is on |
-| BriansAGIOptimizer | Assistant (RZNAI_AGI) | On request |
-| BriansSupercompute | 3SAT solving | On request |
+| Package | Die | Job in the laptop | When it is on |
+|---|---|---|---|
+| 1 | BriansRISCV-256 | Boots Linux, runs applications | Always; normally 8 of 256 cores |
+| 1 | BriansArch, 256 groups | All general GPU computing, video decoding (AGSI programs) | On request; its link to package 2 whenever a screen is on |
+| 1 | BriansAGIOptimizer | Assistant (RZNAI_AGI) | On request |
+| 1 | BriansSupercompute | 3SAT solving | On request |
+| 2 | BriansOmnibus 0 | Drives the graphics dies; passes messages between the packages | Whenever a screen is on |
+| 2 | BriansOmnibus 1 | Second graphics driver | 3D graphics |
+| 2 | BWGFGPU 0 | Draws and shows the built-in screen | Whenever it is on |
+| 2 | BWGFGPU 1 | Second half of 3D frames; external screen | On request |
 
-Package power is 60 W sustained, the top of the 30-60 W range PACKAGE.md gives laptops, and 90 W in
-bursts. That figure covers the dies, their links and the memory.
+Package 1 is defined in BriansBonerCores
+([PACKAGE.md](https://github.com/bcroner/BriansBonerCores/blob/eight-dies/docs/PACKAGE.md)), package 2 in BriansChip
+([PACKAGE2.md](https://github.com/bcroner/BriansChip/blob/second-package/docs/PACKAGE2.md)).
 
-**The four dies cannot all run flat out.** Moving data at full speed over all six links and all four
-memory modules would use about 65 W by itself, more than the whole budget. So:
+The two packages share **60 W sustained and 90 W in bursts**, which covers dies, links and memory. That is what
+the case can cool; adding a second package does not add any.
 
-1. The power manager gives one die at a time the large share, up to 85% of a burst.
+**The eight dies cannot all run flat out.** Moving data at full speed over every link and memory module
+would use about 111 W by itself. So:
+
+1. The power manager gives one package 1 die at a time the large share, up to 85% of a burst. A package 2 die is
+   capped at 30 W.
 2. Links sleep (PCIe L1) when idle and train only as wide and as fast as the traffic needs.
 3. L3 is powered in slices. Web use keeps 256 MiB on; the assistant turns on the AGI die's full 2.5 GiB.
 
 ## 2. Memory
 
-Four LPCAMM2 modules, one per die, 64 GB each. An LPCAMM2 module is four LPDDR5X packages on a
-128-bit bus (S2), and a 64 GB module is therefore exactly the "4 x 16 GB per die" in PACKAGE.md.
-Compared with soldering 16 packages, the modules can be replaced and upgraded.
+Eight LPCAMM2 modules, one per die, 32 GB each: 256 GB, the same total as v0.1's four 64 GB modules. An LPCAMM2
+module is four LPDDR5X packages on a 128-bit bus (S2), so a 32 GB module is "4 x 8 GB per die". The modules can be replaced
+and upgraded; 64 GB ones fit the same bays.
 
-At 8,533 MT/s (S1) each die gets 137 GB/s. Faster 9,600 MT/s modules exist; the longest route here,
-to the outer modules, needs signal simulation before promising that.
+At 8,533 MT/s (S1) each die gets 137 GB/s, and the laptop twice v0.1's total. The longest routes here, to the outer modules
+of package 1, need signal simulation before promising more.
 
 ## 3. Storage
 
-Four M.2 2280 NVMe drives, 4 TB each, PCIe 4.0 x4, one wired to each die. M.2 is used instead of
-soldered BGA drives because the BGA parts found stop at 1 TB (S8). Drives must idle at 5 mW in L1.2 (S7):
-four that idle at 1 W would cut web-use battery life by about a third.
+Four M.2 2280 NVMe drives, 4 TB each, PCIe 4.0 x4, one wired to each package 1 die. Package 2 has none: the CPU die
+loads its programs over the links. M.2 is used instead of soldered BGA drives because the BGA parts found stop at
+1 TB (S8). Drives must idle at 5 mW in L1.2 (S7): four that idle at 1 W would cut web-use battery life by about a third.
 
 ## 4. Display
 
 16.0 inch, 16:10, 2560 x 1600, 48-120 Hz variable refresh, 500 nits, IPS. IPS was chosen over OLED for battery
 life: one 2026 16-inch laptop tested with both ran 26.6 hours with IPS and 10.3 with OLED (S9).
+
+- Only the two BWGFGPU dies drive screens: BWGFGPU 0 the built-in one, BWGFGPU 1 an external one through either USB-C port.
+- BWGFGPU sends DVI-style TMDS, one 24-bit pixel per clock. The built-in screen needs a 541 MHz pixel clock, inside the
+  600 MHz that HDMI 2.0 parts accept (S11), so an HDMI-to-eDP bridge chip can sit between them. At this resolution
+  120 Hz is close to the most one output can do.
+- The external screen can be up to 4K at 60 Hz (594 MHz).
+- Frames are drawn in windows of up to 128 x 128 pixels, 260 for a full screen. The driver splits them between
+  the two GPUs in 3D use.
 
 ## 5. Battery and charging
 
@@ -73,7 +89,9 @@ sensor on the bottom shell, without relying on Linux.
 
 ## 8. Software
 
-- Linux on the BriansRISCV-256 die; the other three appear as PCIe devices, as PACKAGE.md describes.
+- Linux on the BriansRISCV-256 die; the other package 1 dies appear as PCIe devices, as PACKAGE.md describes.
+- BriansOmnibus has no page tables, so package 2 runs its own graphics firmware, not Linux. Linux reaches its memory and
+  the BWGFGPU registers through BriansArch's window.
 - A normal desktop with keyboard and touchpad. A command line is always available.
 - Boot chain: boot ROM, OpenSBI, boot loader, Linux. Boot keys belong to the owner and can be replaced.
 - Embedded-controller firmware is published in this repository once written.
@@ -87,7 +105,7 @@ removing the mainboard. The battery is screwed, not glued.
 
 | | |
 |---|---|
-| S1 | [64 GB LPCAMM2 at 8,533 MT/s](https://www.innodisk.com/products/dram-modules/ddr5/lpcamm2) |
+| S1 | [32 GB and 64 GB LPCAMM2 at 8,533 MT/s](https://www.innodisk.com/products/dram-modules/ddr5/lpcamm2) |
 | S2 | [LPCAMM2 module design, IEEE](https://ieeexplore.ieee.org/document/10875178) |
 | S3 | [Micron LPDDR5X CAMM2 brief](https://smtnet.com/library/files/upload/lpddr5x-camm2-technical-brief.pdf) |
 | S4 | [FAA: airline passengers and batteries](https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries) |
@@ -97,3 +115,5 @@ removing the mainboard. The battery is screwed, not glued.
 | S8 | [BIWIN BGA NVMe drive](https://en.biwin.com.cn/product/detail/45) |
 | S9 | [Notebookcheck: XPS 16 IPS and OLED](https://www.notebookcheck.net/Dell-XPS-16-OLED-configuration-brings-some-interesting-advantages-and-disadvantages.1272153.0.html) |
 | S10 | [16-inch MacBook Pro, for size comparison](https://support.apple.com/111901): 355.7 x 248.1 x 16.8 mm, 100 Wh |
+| S11 | [TI TMDS181 HDMI 2.0a retimer](https://ti.com/document-viewer/lit/html/SLASE75) |
+| S12 | [Alienware 16 Area-51, for size comparison](https://www.notebookcheck.net/Alienware-16-Area-51-laptop-review-Dell-s-best-flagship-gaming-laptop-yet.1027688.0.html): 365 x 290 x 28.5 mm, 96 Wh |

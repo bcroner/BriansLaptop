@@ -66,7 +66,27 @@ class Laptop(unittest.TestCase):
         self.assertIn("overlap", failed(lambda s: s["parts"][0].update(w=130)))
         self.assertIn("airline", failed(lambda s: s["params"]["battery_wh"].update(value=120)))
         self.assertIn("lanes", failed(lambda s: s["lanes"]["links"][4].update(width=16)))
+        self.assertIn("lanes", failed(lambda s: s["lanes"]["links"][-1].update(width=16)))
+        self.assertIn("256 GB", failed(lambda s: s["params"]["memory_per_die_gb"].update(value=64)))
+        self.assertIn("BWGFGPU dies", failed(lambda s: s["screens"][0].update(die="ARCH")))
+        self.assertIn("one-pixel", failed(lambda s: s["params"]["display_hz"].update(value=165)))
         self.assertIn("underside", failed(lambda s: s["params"]["air_flow_max_l_s"].update(value=1.7)))
+
+    def test_two_packages(self):
+        for package in (1, 2):
+            dies = lc.dies_in(self.spec, package)
+            self.assertEqual(len(dies), 4)
+            pairs = {frozenset((k["a"], k["b"])) for k in self.spec["lanes"]["links"] if k["a"] in dies and k["b"] in dies}
+            self.assertEqual(len(pairs), 6, "every die links to the other three")
+        one = lc.dies_in(self.spec, 1)
+        self.assertEqual(sum((k["a"] in one) != (k["b"] in one) for k in self.spec["lanes"]["links"]), 1)
+        self.assertEqual(lc.full_link_gbs(self.spec, self.v), 2057)      # 136 lanes: 8.5 x16 links x 242 GB/s
+        # a die that is awake needs an awake path: package 2 is reached through BriansArch and BriansOmnibus 0
+        for name, m in self.spec["modes"].items():
+            if any(d in m["awake"] for d in ("OMNI0", "OMNI1", "GFX0", "GFX1")):
+                self.assertTrue({"ARCH", "OMNI0"} <= set(m["awake"]), name)
+            if m["display"]:
+                self.assertIn("GFX0", m["awake"], name)
 
     def test_inputs_are_labelled(self):
         for key, p in self.spec["params"].items():
@@ -82,8 +102,10 @@ class Laptop(unittest.TestCase):
         self.assertTrue(all(None not in r and None not in r.values() for r in rows))
         qty = {r["Item"]: int(r["Qty"]) for r in rows}
         self.assertEqual(qty["Memory module"], len(self.spec["dies"]))
-        self.assertEqual(qty["Drive"], len(self.spec["dies"]))
-        self.assertEqual(qty["Core regulators"], 4 * lc.electrical(self.spec, self.v)["phases"])
+        self.assertEqual(qty["Drive"], lc.drive_count(self.spec))
+        self.assertEqual(qty["Screen bridge"], len(self.spec["screens"]))
+        e = lc.electrical(self.spec, self.v)
+        self.assertEqual(qty["Core regulators"], 4 * (e["phases"] + e["p2_phases"]))
 
     def test_headline_numbers_in_docs(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -91,7 +113,7 @@ class Laptop(unittest.TestCase):
             self.assertIn(f"{lc.mode_power(self.spec, self.v, mode)['hours']:.1f} h", readme)
         self.assertIn(f"x {lc.mechanical(self.spec, self.v)['total']:.1f} mm", readme)
         board = (ROOT / "docs" / "BOARD.md").read_text(encoding="utf-8")
-        used = [int(x) for x in re.findall(r"^\| Brians\S+ \|.*\| (\d+) \|$", board, re.M)]
+        used = [int(x) for x in re.findall(r"^\| B\S+(?: \d)? \|.*\| (\d+) \|$", board, re.M)]
         self.assertEqual(sorted(used), sorted(lc.lanes_used(self.spec).values()))
 
 

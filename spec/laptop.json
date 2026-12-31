@@ -1,30 +1,30 @@
 {
  "name": "BriansLaptop",
- "version": "0.1",
+ "version": "0.2",
  "params": {
   "package_sustained_w": {
    "value": 60,
    "unit": "W",
-   "basis": "package-spec",
-   "note": "top of the 30-60 W laptop range; includes dies, die-to-die links and memory"
+   "basis": "design",
+   "note": "both packages together: dies, links and memory. The 30-60 W laptop range was written for package 1 alone"
   },
   "package_burst_w": {
    "value": 90,
    "unit": "W",
    "basis": "design",
-   "note": "short burst, ended by the skin-temperature limit"
+   "note": "both packages; short burst, ended by the skin-temperature limit"
   },
   "memory_per_die_gb": {
-   "value": 64,
+   "value": 32,
    "unit": "GB",
    "basis": "package-spec",
-   "note": "4 x 16 GB"
+   "note": "4 x 8 GB, halved so that 256 GB spreads over eight dies"
   },
   "drive_per_die_tb": {
    "value": 4,
    "unit": "TB",
    "basis": "package-spec",
-   "note": ""
+   "note": "package 1 dies only; package 2 has no drives"
   },
   "die_lanes": {
    "value": 52,
@@ -65,20 +65,20 @@
    "note": "die-side PHY and controller"
   },
   "mem_awake_w": {
-   "value": 0.15,
+   "value": 0.09,
    "unit": "W/die",
    "basis": "assumed",
-   "low": 0.08,
-   "high": 0.35,
-   "note": "64 GB powered up but nearly idle"
+   "low": 0.05,
+   "high": 0.2,
+   "note": "32 GB powered up but nearly idle"
   },
   "mem_selfrefresh_w": {
-   "value": 0.04,
+   "value": 0.022,
    "unit": "W/die",
    "basis": "assumed",
-   "low": 0.015,
-   "high": 0.1,
-   "note": "64 GB holding data"
+   "low": 0.008,
+   "high": 0.055,
+   "note": "32 GB holding data"
   },
   "link_pj_bit": {
    "value": 3,
@@ -301,10 +301,10 @@
    "note": ""
   },
   "base_d_mm": {
-   "value": 250,
+   "value": 279,
    "unit": "mm",
    "basis": "design",
-   "note": ""
+   "note": "29 mm deeper than v0.1, for the second package and four more modules"
   },
   "display_px": {
    "value": [
@@ -341,38 +341,118 @@
    "unit": "mm",
    "basis": "cited",
    "source": "S2"
+  },
+  "p2_die_lanes": {
+   "value": 32,
+   "unit": "lanes",
+   "basis": "design",
+   "note": "each package 2 die: 3 x8 links, and x8 for the package link on BriansOmnibus 0"
+  },
+  "p2_die_max_w": {
+   "value": 30,
+   "unit": "W",
+   "basis": "design",
+   "note": "most that one package 2 die may draw; sizes its supply"
+  },
+  "link_on_w": {
+   "value": 0.08,
+   "unit": "W/link",
+   "basis": "assumed",
+   "low": 0.03,
+   "high": 0.2,
+   "note": "x8 or x16 link kept awake but nearly idle, both ends"
+  },
+  "blanking": {
+   "value": 1.1,
+   "unit": "ratio",
+   "basis": "assumed",
+   "low": 1.05,
+   "high": 1.15,
+   "note": "pixel clock over visible pixels, reduced blanking"
+  },
+  "tmds_max_mhz": {
+   "value": 600,
+   "unit": "MHz",
+   "basis": "cited",
+   "source": "S11"
+  },
+  "lid_d_mm": {
+   "value": 250,
+   "unit": "mm",
+   "basis": "design",
+   "note": "hinge set 29 mm in from the back edge"
   }
  },
  "dies": {
-  "AGI": {
-   "name": "BriansAGIOptimizer",
-   "area_mm2": [
-    840,
-    858
-   ],
-   "l3_gib": 2.5
-  },
   "CPU": {
    "name": "BriansRISCV-256",
+   "package": 1,
    "area_mm2": [
     805,
     860
    ],
    "l3_gib": 2.0
   },
+  "AGI": {
+   "name": "BriansAGIOptimizer",
+   "package": 1,
+   "area_mm2": [
+    840,
+    858
+   ],
+   "l3_gib": 2.5
+  },
+  "SUPER": {
+   "name": "BriansSupercompute",
+   "package": 1,
+   "area_mm2": [
+    260,
+    630
+   ],
+   "l3_gib": 0
+  },
   "ARCH": {
    "name": "BriansArch, 256 groups",
+   "package": 1,
    "area_mm2": [
     415,
     540
    ],
    "l3_gib": 0
   },
-  "SUPER": {
-   "name": "BriansSupercompute",
+  "OMNI0": {
+   "name": "BriansOmnibus 0",
+   "package": 2,
    "area_mm2": [
-    260,
-    630
+    50,
+    120
+   ],
+   "l3_gib": 0
+  },
+  "OMNI1": {
+   "name": "BriansOmnibus 1",
+   "package": 2,
+   "area_mm2": [
+    50,
+    120
+   ],
+   "l3_gib": 0
+  },
+  "GFX0": {
+   "name": "BWGFGPU 0",
+   "package": 2,
+   "area_mm2": [
+    60,
+    150
+   ],
+   "l3_gib": 0
+  },
+  "GFX1": {
+   "name": "BWGFGPU 1",
+   "package": 2,
+   "area_mm2": [
+    60,
+    150
    ],
    "l3_gib": 0
   }
@@ -408,6 +488,41 @@
     "a": "ARCH",
     "b": "SUPER",
     "width": 8
+   },
+   {
+    "a": "OMNI0",
+    "b": "OMNI1",
+    "width": 8
+   },
+   {
+    "a": "OMNI0",
+    "b": "GFX0",
+    "width": 8
+   },
+   {
+    "a": "OMNI0",
+    "b": "GFX1",
+    "width": 8
+   },
+   {
+    "a": "OMNI1",
+    "b": "GFX0",
+    "width": 8
+   },
+   {
+    "a": "OMNI1",
+    "b": "GFX1",
+    "width": 8
+   },
+   {
+    "a": "GFX0",
+    "b": "GFX1",
+    "width": 8
+   },
+   {
+    "a": "ARCH",
+    "b": "OMNI0",
+    "width": 8
    }
   ],
   "devices": [
@@ -440,11 +555,6 @@
     "die": "CPU",
     "name": "Wi-Fi and Bluetooth",
     "width": 1
-   },
-   {
-    "die": "ARCH",
-    "name": "Display controller",
-    "width": 4
    }
   ]
  },
@@ -458,16 +568,21 @@
    "drives": 0,
    "display": 0,
    "other": 0.15,
-   "note": "lid closed, all dies off"
+   "note": "lid closed, all dies off",
+   "links_on": 0
   },
   "Web and documents": {
    "awake": [
     "CPU",
-    "ARCH"
+    "ARCH",
+    "OMNI0",
+    "GFX0"
    ],
    "logic": {
     "CPU": 1.8,
-    "ARCH": 0.8
+    "ARCH": 0.2,
+    "OMNI0": 0.2,
+    "GFX0": 0.9
    },
    "l3_gib": 0.25,
    "mem_gbs": 6,
@@ -475,35 +590,45 @@
    "drives": 0.02,
    "display": 2.5,
    "other": 1.5,
-   "note": "8 of 256 cores, 150 nits"
+   "note": "8 of 256 cores, 150 nits; BriansArch and BriansOmnibus 0 only pass messages",
+   "links_on": 3
   },
   "Video playback": {
    "awake": [
     "CPU",
-    "ARCH"
+    "ARCH",
+    "OMNI0",
+    "GFX0"
    ],
    "logic": {
     "CPU": 0.8,
-    "ARCH": 3.0
+    "ARCH": 3.0,
+    "OMNI0": 0.2,
+    "GFX0": 0.6
    },
    "l3_gib": 0.25,
-   "mem_gbs": 12,
-   "link_gbs": 2,
+   "mem_gbs": 14,
+   "link_gbs": 4,
    "drives": 0.02,
    "display": 3.0,
    "other": 1.5,
-   "note": "decoded on BriansArch; no fixed-function decoder"
+   "note": "decoded on BriansArch, shown by BWGFGPU 0; no fixed-function decoder",
+   "links_on": 3
   },
   "Assistant working": {
    "awake": [
     "CPU",
     "ARCH",
+    "OMNI0",
+    "GFX0",
     "AGI"
    ],
    "logic": {
     "CPU": 3,
-    "ARCH": 1,
-    "AGI": 8
+    "ARCH": 0.4,
+    "AGI": 8,
+    "OMNI0": 0.2,
+    "GFX0": 0.9
    },
    "l3_gib": 3.0,
    "mem_gbs": 30,
@@ -511,18 +636,49 @@
    "drives": 0.1,
    "display": 2.5,
    "other": 2,
-   "note": "AGI die with its whole L3 on"
+   "note": "AGI die with its whole L3 on",
+   "links_on": 5
+  },
+  "3D graphics": {
+   "awake": [
+    "CPU",
+    "ARCH",
+    "OMNI0",
+    "OMNI1",
+    "GFX0",
+    "GFX1"
+   ],
+   "logic": {
+    "CPU": 4,
+    "ARCH": 0.4,
+    "OMNI0": 2,
+    "OMNI1": 2,
+    "GFX0": 12,
+    "GFX1": 12
+   },
+   "l3_gib": 0.5,
+   "mem_gbs": 80,
+   "link_gbs": 20,
+   "links_on": 9,
+   "drives": 0.1,
+   "display": 4,
+   "other": 2.5,
+   "note": "each GPU draws half of the frame"
   },
   "3SAT solve": {
    "awake": [
     "CPU",
     "ARCH",
+    "OMNI0",
+    "GFX0",
     "SUPER"
    ],
    "logic": {
     "CPU": 3,
-    "ARCH": 0.8,
-    "SUPER": 30
+    "ARCH": 0.2,
+    "SUPER": 30,
+    "OMNI0": 0.2,
+    "GFX0": 0.9
    },
    "l3_gib": 1.0,
    "mem_gbs": 40,
@@ -530,14 +686,19 @@
    "drives": 0.1,
    "display": 2.5,
    "other": 2.5,
-   "note": "Supercompute die only"
+   "note": "Supercompute die only",
+   "links_on": 5
   },
   "Everything, 60 W": {
    "awake": [
     "CPU",
-    "ARCH",
     "AGI",
-    "SUPER"
+    "SUPER",
+    "ARCH",
+    "OMNI0",
+    "OMNI1",
+    "GFX0",
+    "GFX1"
    ],
    "logic": "fill",
    "l3_gib": 4.5,
@@ -546,7 +707,8 @@
    "drives": 0.5,
    "display": 4,
    "other": 3.5,
-   "note": "logic gets what memory, links and L3 leave"
+   "note": "logic gets what memory, links and L3 leave",
+   "links_on": 13
   }
  },
  "stack": {
@@ -586,7 +748,7 @@
     0.2
    ],
    [
-    "Package (substrate, dies, stacked SRAM)",
+    "Package (both have the same height)",
     3.0
    ],
    [
@@ -687,7 +849,7 @@
  },
  "interior_mm": [
   348,
-  242
+  271
  ],
  "parts": [
   {
@@ -723,7 +885,7 @@
    "group": "cool"
   },
   {
-   "name": "Regulators",
+   "name": "Regulators 1",
    "x": 114,
    "y": 4,
    "w": 120,
@@ -731,7 +893,7 @@
    "group": "power"
   },
   {
-   "name": "Package",
+   "name": "Package 1",
    "x": 136.5,
    "y": 22,
    "w": 75,
@@ -771,9 +933,113 @@
    "group": "mem"
   },
   {
+   "name": "Package 2",
+   "x": 151.5,
+   "y": 101,
+   "w": 45,
+   "h": 45,
+   "group": "chip"
+  },
+  {
+   "name": "Regulators 2L",
+   "x": 140.5,
+   "y": 101,
+   "w": 9,
+   "h": 45,
+   "group": "power"
+  },
+  {
+   "name": "Regulators 2R",
+   "x": 198.5,
+   "y": 101,
+   "w": 9,
+   "h": 45,
+   "group": "power"
+  },
+  {
+   "name": "Mem OMNI0",
+   "x": 60.5,
+   "y": 100,
+   "w": 78,
+   "h": 23,
+   "group": "mem"
+  },
+  {
+   "name": "Mem OMNI1",
+   "x": 60.5,
+   "y": 124.5,
+   "w": 78,
+   "h": 23,
+   "group": "mem"
+  },
+  {
+   "name": "Mem GFX0",
+   "x": 209.5,
+   "y": 100,
+   "w": 78,
+   "h": 23,
+   "group": "mem"
+  },
+  {
+   "name": "Mem GFX1",
+   "x": 209.5,
+   "y": 124.5,
+   "w": 78,
+   "h": 23,
+   "group": "mem"
+  },
+  {
+   "name": "Ports L",
+   "x": 0,
+   "y": 100,
+   "w": 27,
+   "h": 47.5,
+   "group": "io"
+  },
+  {
+   "name": "Ports R",
+   "x": 321,
+   "y": 100,
+   "w": 27,
+   "h": 47.5,
+   "group": "io"
+  },
+  {
+   "name": "Charger",
+   "x": 29,
+   "y": 100,
+   "w": 29.5,
+   "h": 47.5,
+   "group": "power"
+  },
+  {
+   "name": "I/O hub",
+   "x": 289.5,
+   "y": 100,
+   "w": 29.5,
+   "h": 21,
+   "group": "io"
+  },
+  {
+   "name": "Screen bridges",
+   "x": 289.5,
+   "y": 122,
+   "w": 29.5,
+   "h": 12.5,
+   "group": "io"
+  },
+  {
+   "name": "Embedded controller",
+   "x": 289.5,
+   "y": 135.5,
+   "w": 29.5,
+   "h": 12,
+   "group": "io"
+  },
+  {
    "name": "NVMe AGI",
    "x": 4,
-   "y": 102,
+   "y": 149.5,
    "w": 84,
    "h": 22,
    "group": "disk"
@@ -781,7 +1047,7 @@
   {
    "name": "NVMe CPU",
    "x": 91,
-   "y": 102,
+   "y": 149.5,
    "w": 84,
    "h": 22,
    "group": "disk"
@@ -789,7 +1055,7 @@
   {
    "name": "NVMe ARCH",
    "x": 178,
-   "y": 102,
+   "y": 149.5,
    "w": 84,
    "h": 22,
    "group": "disk"
@@ -797,71 +1063,39 @@
   {
    "name": "NVMe SUPER",
    "x": 265,
-   "y": 102,
+   "y": 149.5,
    "w": 83,
    "h": 22,
    "group": "disk"
   },
   {
-   "name": "Charger and USB-C power",
-   "x": 30,
-   "y": 126,
-   "w": 100,
-   "h": 16,
+   "name": "System rails",
+   "x": 0,
+   "y": 173.5,
+   "w": 27,
+   "h": 57,
    "group": "power"
   },
   {
-   "name": "I/O hub",
-   "x": 134,
-   "y": 126,
-   "w": 40,
-   "h": 16,
-   "group": "io"
-  },
-  {
-   "name": "Display controller",
-   "x": 178,
-   "y": 126,
-   "w": 50,
-   "h": 16,
-   "group": "io"
-  },
-  {
-   "name": "Embedded controller",
-   "x": 232,
-   "y": 126,
-   "w": 40,
-   "h": 16,
-   "group": "io"
-  },
-  {
    "name": "Wi-Fi",
-   "x": 276,
-   "y": 126,
+   "x": 326,
+   "y": 173.5,
    "w": 16,
    "h": 16,
    "group": "io"
   },
   {
-   "name": "Ports L",
-   "x": 0,
-   "y": 127,
-   "w": 27,
-   "h": 73,
-   "group": "io"
-  },
-  {
-   "name": "Ports R",
+   "name": "SD card",
    "x": 321,
-   "y": 127,
+   "y": 192,
    "w": 27,
-   "h": 73,
+   "h": 38,
    "group": "io"
   },
   {
    "name": "Speaker L",
    "x": 0,
-   "y": 203,
+   "y": 232.5,
    "w": 27,
    "h": 37,
    "group": "audio"
@@ -869,7 +1103,7 @@
   {
    "name": "Speaker R",
    "x": 321,
-   "y": 203,
+   "y": 232.5,
    "w": 27,
    "h": 37,
    "group": "audio"
@@ -877,7 +1111,7 @@
   {
    "name": "Battery",
    "x": 30,
-   "y": 144,
+   "y": 173.5,
    "w": 288,
    "h": 96,
    "group": "battery"
@@ -885,20 +1119,24 @@
  ],
  "mass_g": [
   [
-   "Package with lid",
+   "Package 1 with lid",
    90
   ],
   [
+   "Package 2 with lid",
+   35
+  ],
+  [
    "Vapour chamber, fins, fans",
-   260
+   300
   ],
   [
    "Mainboard and regulators",
-   190
+   230
   ],
   [
-   "4 memory modules",
-   60
+   "8 memory modules",
+   120
   ],
   [
    "4 drives",
@@ -910,7 +1148,7 @@
   ],
   [
    "Base shell and deck (aluminium)",
-   560
+   625
   ],
   [
    "Keyboard and touchpad",
@@ -923,7 +1161,7 @@
  ],
  "sources": {
   "S1": [
-   "64 GB LPCAMM2 at 8,533 MT/s",
+   "32 GB and 64 GB LPCAMM2 at 8,533 MT/s",
    "https://www.innodisk.com/products/dram-modules/ddr5/lpcamm2"
   ],
   "S2": [
@@ -961,6 +1199,24 @@
   "S10": [
    "16-inch MacBook Pro: 355.7 x 248.1 x 16.8 mm, 100 Wh",
    "https://support.apple.com/111901"
+  ],
+  "S11": [
+   "TI TMDS181: HDMI 2.0a retimer, up to 6 Gbit/s a lane, which is 600 million pixels a second",
+   "https://ti.com/document-viewer/lit/html/SLASE75"
+  ],
+  "S12": [
+   "Alienware 16 Area-51: 365 x 290 x 28.5 mm, 96 Wh",
+   "https://www.notebookcheck.net/Alienware-16-Area-51-laptop-review-Dell-s-best-flagship-gaming-laptop-yet.1027688.0.html"
   ]
- }
+ },
+ "screens": [
+  {
+   "name": "built-in",
+   "die": "GFX0"
+  },
+  {
+   "name": "USB-C",
+   "die": "GFX1"
+  }
+ ]
 }

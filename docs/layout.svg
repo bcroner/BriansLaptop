@@ -1,31 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1084 790" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1084 877" font-family="sans-serif">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="20" y="26" font-size="16" fill="#222">Hinge side (air out). Seen from above, through the keyboard. Interior 348 x 242 mm.</text>
+<text x="20" y="26" font-size="16" fill="#222">Hinge side (air out). Seen from above, through the keyboard. Interior 348 x 271 mm.</text>
 <g transform="translate(20,38)">
-<rect width="1044" height="726" fill="#f7f7f7" stroke="#222" stroke-width="2"/>
+<rect width="1044" height="813" fill="#f7f7f7" stroke="#222" stroke-width="2"/>
 <rect x="0.0" y="0.0" width="330.0" height="36.0" fill="#9fc5e8" stroke="#444"/><text x="165.0" y="22.7" font-size="14.0" text-anchor="middle" fill="#111">Fins L</text>
 <rect x="714.0" y="0.0" width="330.0" height="36.0" fill="#9fc5e8" stroke="#444"/><text x="879.0" y="22.7" font-size="14.0" text-anchor="middle" fill="#111">Fins R</text>
 <rect x="0.0" y="42.0" width="234.0" height="234.0" fill="#9fc5e8" stroke="#444"/><text x="117.0" y="163.7" font-size="14.0" text-anchor="middle" fill="#111">Fan L</text>
 <rect x="810.0" y="42.0" width="234.0" height="234.0" fill="#9fc5e8" stroke="#444"/><text x="927.0" y="163.7" font-size="14.0" text-anchor="middle" fill="#111">Fan R</text>
-<rect x="342.0" y="12.0" width="360.0" height="45.0" fill="#f6b26b" stroke="#444"/><text x="522.0" y="39.2" font-size="14.0" text-anchor="middle" fill="#111">Regulators</text>
-<rect x="409.5" y="66.0" width="225.0" height="225.0" fill="#e06666" stroke="#444"/><text x="522.0" y="183.2" font-size="14.0" text-anchor="middle" fill="#111">Package</text>
+<rect x="342.0" y="12.0" width="360.0" height="45.0" fill="#f6b26b" stroke="#444"/><text x="522.0" y="39.2" font-size="14.0" text-anchor="middle" fill="#111">Regulators 1</text>
+<rect x="409.5" y="66.0" width="225.0" height="225.0" fill="#e06666" stroke="#444"/><text x="522.0" y="183.2" font-size="14.0" text-anchor="middle" fill="#111">Package 1</text>
 <rect x="252.0" y="60.0" width="69.0" height="234.0" fill="#93c47d" stroke="#444"/><text x="286.5" y="181.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 286.5 177.0)">Mem AGI</text>
 <rect x="328.5" y="60.0" width="69.0" height="234.0" fill="#93c47d" stroke="#444"/><text x="363.0" y="181.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 363.0 177.0)">Mem CPU</text>
 <rect x="646.5" y="60.0" width="69.0" height="234.0" fill="#93c47d" stroke="#444"/><text x="681.0" y="181.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 681.0 177.0)">Mem ARCH</text>
 <rect x="723.0" y="60.0" width="69.0" height="234.0" fill="#93c47d" stroke="#444"/><text x="757.5" y="181.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 757.5 177.0)">Mem SUPER</text>
-<rect x="12.0" y="306.0" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="138.0" y="343.7" font-size="14.0" text-anchor="middle" fill="#111">NVMe AGI</text>
-<rect x="273.0" y="306.0" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="399.0" y="343.7" font-size="14.0" text-anchor="middle" fill="#111">NVMe CPU</text>
-<rect x="534.0" y="306.0" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="660.0" y="343.7" font-size="14.0" text-anchor="middle" fill="#111">NVMe ARCH</text>
-<rect x="795.0" y="306.0" width="249.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="919.5" y="343.7" font-size="14.0" text-anchor="middle" fill="#111">NVMe SUPER</text>
-<rect x="90.0" y="378.0" width="300.0" height="48.0" fill="#f6b26b" stroke="#444"/><text x="240.0" y="406.7" font-size="14.0" text-anchor="middle" fill="#111">Charger and USB-C power</text>
-<rect x="402.0" y="378.0" width="120.0" height="48.0" fill="#ffe599" stroke="#444"/><text x="462.0" y="406.7" font-size="14.0" text-anchor="middle" fill="#111">I/O hub</text>
-<rect x="534.0" y="378.0" width="150.0" height="48.0" fill="#ffe599" stroke="#444"/><text x="609.0" y="406.7" font-size="14.0" text-anchor="middle" fill="#111">Display controller</text>
-<rect x="696.0" y="378.0" width="120.0" height="48.0" fill="#ffe599" stroke="#444"/><text x="756.0" y="405.6" font-size="10.7" text-anchor="middle" fill="#111">Embedded controller</text>
-<rect x="828.0" y="378.0" width="48.0" height="48.0" fill="#ffe599" stroke="#444"/><text x="852.0" y="406.7" font-size="14.0" text-anchor="middle" fill="#111">Wi-Fi</text>
-<rect x="0.0" y="381.0" width="81.0" height="219.0" fill="#ffe599" stroke="#444"/><text x="40.5" y="495.2" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 40.5 490.5)">Ports L</text>
-<rect x="963.0" y="381.0" width="81.0" height="219.0" fill="#ffe599" stroke="#444"/><text x="1003.5" y="495.2" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 1003.5 490.5)">Ports R</text>
-<rect x="0.0" y="609.0" width="81.0" height="111.0" fill="#cccccc" stroke="#444"/><text x="40.5" y="669.2" font-size="14.0" text-anchor="middle" fill="#111">Speaker L</text>
-<rect x="963.0" y="609.0" width="81.0" height="111.0" fill="#cccccc" stroke="#444"/><text x="1003.5" y="669.2" font-size="14.0" text-anchor="middle" fill="#111">Speaker R</text>
-<rect x="90.0" y="432.0" width="864.0" height="288.0" fill="#d9ead3" stroke="#444"/><text x="522.0" y="580.7" font-size="14.0" text-anchor="middle" fill="#111">Battery</text>
+<rect x="454.5" y="303.0" width="135.0" height="135.0" fill="#e06666" stroke="#444"/><text x="522.0" y="375.2" font-size="14.0" text-anchor="middle" fill="#111">Package 2</text>
+<rect x="421.5" y="303.0" width="27.0" height="135.0" fill="#f6b26b" stroke="#444"/><text x="435.0" y="375.2" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 435.0 370.5)">Regulators 2L</text>
+<rect x="595.5" y="303.0" width="27.0" height="135.0" fill="#f6b26b" stroke="#444"/><text x="609.0" y="375.2" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 609.0 370.5)">Regulators 2R</text>
+<rect x="181.5" y="300.0" width="234.0" height="69.0" fill="#93c47d" stroke="#444"/><text x="298.5" y="339.2" font-size="14.0" text-anchor="middle" fill="#111">Mem OMNI0</text>
+<rect x="181.5" y="373.5" width="234.0" height="69.0" fill="#93c47d" stroke="#444"/><text x="298.5" y="412.7" font-size="14.0" text-anchor="middle" fill="#111">Mem OMNI1</text>
+<rect x="628.5" y="300.0" width="234.0" height="69.0" fill="#93c47d" stroke="#444"/><text x="745.5" y="339.2" font-size="14.0" text-anchor="middle" fill="#111">Mem GFX0</text>
+<rect x="628.5" y="373.5" width="234.0" height="69.0" fill="#93c47d" stroke="#444"/><text x="745.5" y="412.7" font-size="14.0" text-anchor="middle" fill="#111">Mem GFX1</text>
+<rect x="0.0" y="300.0" width="81.0" height="142.5" fill="#ffe599" stroke="#444"/><text x="40.5" y="375.9" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 40.5 371.2)">Ports L</text>
+<rect x="963.0" y="300.0" width="81.0" height="142.5" fill="#ffe599" stroke="#444"/><text x="1003.5" y="375.9" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 1003.5 371.2)">Ports R</text>
+<rect x="87.0" y="300.0" width="88.5" height="142.5" fill="#f6b26b" stroke="#444"/><text x="131.2" y="375.9" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 131.2 371.2)">Charger</text>
+<rect x="868.5" y="300.0" width="88.5" height="63.0" fill="#ffe599" stroke="#444"/><text x="912.8" y="336.2" font-size="14.0" text-anchor="middle" fill="#111">I/O hub</text>
+<rect x="868.5" y="366.0" width="88.5" height="37.5" fill="#ffe599" stroke="#444"/><text x="912.8" y="388.3" font-size="10.7" text-anchor="middle" fill="#111">Screen bridges</text>
+<rect x="868.5" y="406.5" width="88.5" height="36.0" fill="#ffe599" stroke="#444"/><text x="912.8" y="427.1" font-size="7.9" text-anchor="middle" fill="#111">Embedded controller</text>
+<rect x="12.0" y="448.5" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="138.0" y="486.2" font-size="14.0" text-anchor="middle" fill="#111">NVMe AGI</text>
+<rect x="273.0" y="448.5" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="399.0" y="486.2" font-size="14.0" text-anchor="middle" fill="#111">NVMe CPU</text>
+<rect x="534.0" y="448.5" width="252.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="660.0" y="486.2" font-size="14.0" text-anchor="middle" fill="#111">NVMe ARCH</text>
+<rect x="795.0" y="448.5" width="249.0" height="66.0" fill="#b4a7d6" stroke="#444"/><text x="919.5" y="486.2" font-size="14.0" text-anchor="middle" fill="#111">NVMe SUPER</text>
+<rect x="0.0" y="520.5" width="81.0" height="171.0" fill="#f6b26b" stroke="#444"/><text x="40.5" y="610.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 40.5 606.0)">System rails</text>
+<rect x="978.0" y="520.5" width="48.0" height="48.0" fill="#ffe599" stroke="#444"/><text x="1002.0" y="549.2" font-size="14.0" text-anchor="middle" fill="#111">Wi-Fi</text>
+<rect x="963.0" y="576.0" width="81.0" height="114.0" fill="#ffe599" stroke="#444"/><text x="1003.5" y="637.7" font-size="14.0" text-anchor="middle" fill="#111" transform="rotate(-90 1003.5 633.0)">SD card</text>
+<rect x="0.0" y="697.5" width="81.0" height="111.0" fill="#cccccc" stroke="#444"/><text x="40.5" y="757.7" font-size="14.0" text-anchor="middle" fill="#111">Speaker L</text>
+<rect x="963.0" y="697.5" width="81.0" height="111.0" fill="#cccccc" stroke="#444"/><text x="1003.5" y="757.7" font-size="14.0" text-anchor="middle" fill="#111">Speaker R</text>
+<rect x="90.0" y="520.5" width="864.0" height="288.0" fill="#d9ead3" stroke="#444"/><text x="522.0" y="669.2" font-size="14.0" text-anchor="middle" fill="#111">Battery</text>
 </g>
 </svg>
