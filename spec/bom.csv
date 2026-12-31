@@ -1,0 +1,22 @@
+Item,Qty,Specification,Status,Source or owner
+Processor package,1,"BriansBonerCores mobile tier: 4 dies, about 75 x 75 mm substrate",Does not exist yet,bcroner/BriansBonerCores
+Memory module,4,"LPCAMM2, 64 GB, LPDDR5X-8533, 128-bit, 78 x 23 mm",Sold today,Crucial; Innodisk
+Drive,4,"M.2 2280 NVMe, 4 TB, PCIe 4.0 x4, single-sided",Sold today,Any with 5 W or less active and L1.2 idle
+Display panel,1,"16.0 in IPS, 2560 x 1600, 48-120 Hz variable refresh, eDP, 500 nits",Common type; part not chosen,Panel maker
+Display controller,1,"PCIe x4 to eDP plus two DisplayPort outputs",No part identified,Open item 2
+I/O hub,1,"PCIe x4 to 2 x USB4, 2 x USB-A, SD reader, audio",May need more than one chip,Open item 2
+Wi-Fi and Bluetooth,1,"M.2 1216 solder-down, PCIe x1, Linux driver in mainline",Common type; part not chosen,Module maker
+Embedded controller,1,"Always-on microcontroller: keyboard, fans, lid, battery, power sequencing",Common type; part not chosen,
+USB-C power controller and charger,1,"USB PD 3.1 EPR sink, 36 V 5 A, 4-cell buck-boost",Sold today,Example: TI TPS26750 with BQ25756
+Battery pack,1,"4S pouch cells, 99.5 Wh, 288 x 96 x 8 mm, with protection board and fuse",Custom pack,Pack maker
+Core regulators,20,"Smart power stage and low-profile inductor, 30 A continuous, 3.2 mm maximum height",Common type; part not chosen,
+Vapour chamber,1,"Copper, 3 mm, package area plus rear strip to both fin stacks",Custom,Thermal supplier
+Fin stack,2,"110 x 12 x 8 mm, 0.1 mm fins at 1.0 mm pitch",Custom,Thermal supplier
+Fan,2,"78 x 78 x 8 mm blower",Common type; part not chosen,
+Keyboard,1,"Scissor switch, backlit, screwed in",Common type; part not chosen,
+Touchpad,1,"150 x 95 mm glass, haptic or hinged",Common type; part not chosen,
+Camera and microphones,1,"1080p USB camera with shutter, 2 microphones with hardware switch",Common type; part not chosen,
+Speakers,2,"27 x 37 mm bay each",Custom enclosure,
+Mainboard,1,"1.2 mm, 12 layers or more, low-loss laminate",Not designed,docs/BOARD.md
+Case,1,"Machined aluminium base, deck and lid",Not designed,docs/BOARD.md
+Power adapter,1,"USB-C PD 3.1, 180 W or more, with 240 W cable",Sold today,Any certified

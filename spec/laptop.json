@@ -1,0 +1,966 @@
+{
+ "name": "BriansLaptop",
+ "version": "0.1",
+ "params": {
+  "package_sustained_w": {
+   "value": 60,
+   "unit": "W",
+   "basis": "package-spec",
+   "note": "top of the 30-60 W laptop range; includes dies, die-to-die links and memory"
+  },
+  "package_burst_w": {
+   "value": 90,
+   "unit": "W",
+   "basis": "design",
+   "note": "short burst, ended by the skin-temperature limit"
+  },
+  "memory_per_die_gb": {
+   "value": 64,
+   "unit": "GB",
+   "basis": "package-spec",
+   "note": "4 x 16 GB"
+  },
+  "drive_per_die_tb": {
+   "value": 4,
+   "unit": "TB",
+   "basis": "package-spec",
+   "note": ""
+  },
+  "die_lanes": {
+   "value": 52,
+   "unit": "lanes",
+   "basis": "package-spec",
+   "note": "3 x16 + x4 NVMe"
+  },
+  "link_gbs_each_way": {
+   "value": 121,
+   "unit": "GB/s",
+   "basis": "package-spec",
+   "note": "PCIe 6.0 x16 after FLIT overhead"
+  },
+  "mem_mts": {
+   "value": 8533,
+   "unit": "MT/s",
+   "basis": "cited",
+   "source": "S1"
+  },
+  "mem_bus_bits": {
+   "value": 128,
+   "unit": "bit",
+   "basis": "cited",
+   "source": "S2"
+  },
+  "mem_dram_pj_bit": {
+   "value": 4,
+   "unit": "pJ/bit",
+   "basis": "cited",
+   "source": "S3"
+  },
+  "mem_phy_pj_bit": {
+   "value": 3,
+   "unit": "pJ/bit",
+   "basis": "assumed",
+   "low": 1.5,
+   "high": 5,
+   "note": "die-side PHY and controller"
+  },
+  "mem_awake_w": {
+   "value": 0.15,
+   "unit": "W/die",
+   "basis": "assumed",
+   "low": 0.08,
+   "high": 0.35,
+   "note": "64 GB powered up but nearly idle"
+  },
+  "mem_selfrefresh_w": {
+   "value": 0.04,
+   "unit": "W/die",
+   "basis": "assumed",
+   "low": 0.015,
+   "high": 0.1,
+   "note": "64 GB holding data"
+  },
+  "link_pj_bit": {
+   "value": 3,
+   "unit": "pJ/bit",
+   "basis": "assumed",
+   "low": 1,
+   "high": 6,
+   "note": "short-reach PCIe 6.0, both ends together"
+  },
+  "sram_on_pw_bit": {
+   "value": 60,
+   "unit": "pW/bit",
+   "basis": "assumed",
+   "low": 20,
+   "high": 200,
+   "note": "leakage of powered L3 at about 45 C"
+  },
+  "battery_wh": {
+   "value": 99.5,
+   "unit": "Wh",
+   "basis": "design",
+   "note": "under the 100 Wh airline limit (S4)"
+  },
+  "battery_usable": {
+   "value": 0.95,
+   "unit": "fraction",
+   "basis": "assumed",
+   "low": 0.9,
+   "high": 0.98,
+   "note": ""
+  },
+  "battery_series": {
+   "value": 4,
+   "unit": "cells",
+   "basis": "design",
+   "note": ""
+  },
+  "battery_cell_v": {
+   "value": 3.87,
+   "unit": "V",
+   "basis": "assumed",
+   "low": 3.8,
+   "high": 3.9,
+   "note": "nominal, high-voltage pouch cell"
+  },
+  "battery_wh_l": {
+   "value": 450,
+   "unit": "Wh/L",
+   "basis": "assumed",
+   "low": 400,
+   "high": 560,
+   "note": "whole pack, with frame and protection board"
+  },
+  "battery_wh_kg": {
+   "value": 250,
+   "unit": "Wh/kg",
+   "basis": "assumed",
+   "low": 220,
+   "high": 280,
+   "note": "whole pack"
+  },
+  "conversion_eff": {
+   "value": 0.9,
+   "unit": "fraction",
+   "basis": "assumed",
+   "low": 0.86,
+   "high": 0.93,
+   "note": "battery or adapter to load"
+  },
+  "charge_w": {
+   "value": 65,
+   "unit": "W",
+   "basis": "design",
+   "note": "about 0.65C"
+  },
+  "core_v": {
+   "value": 0.6,
+   "unit": "V",
+   "basis": "assumed",
+   "low": 0.5,
+   "high": 0.7,
+   "note": "die core supply at the efficient point"
+  },
+  "phase_a": {
+   "value": 30,
+   "unit": "A",
+   "basis": "assumed",
+   "low": 25,
+   "high": 40,
+   "note": "continuous current per regulator phase"
+  },
+  "rail_peak_fraction": {
+   "value": 0.85,
+   "unit": "fraction",
+   "basis": "design",
+   "note": "one die may take this share of the burst"
+  },
+  "air_flow_max_l_s": {
+   "value": 3.3,
+   "unit": "L/s",
+   "basis": "assumed",
+   "low": 2.4,
+   "high": 4.2,
+   "note": "both fans, installed, full speed (about 7 CFM)"
+  },
+  "air_flow_quiet_l_s": {
+   "value": 1.7,
+   "unit": "L/s",
+   "basis": "assumed",
+   "low": 1.2,
+   "high": 2.2,
+   "note": "both fans at the quiet setting"
+  },
+  "inlet_rise_k": {
+   "value": 3,
+   "unit": "K",
+   "basis": "assumed",
+   "low": 1,
+   "high": 6,
+   "note": "warm air drawn back in"
+  },
+  "fin_stack_count": {
+   "value": 2,
+   "unit": "stacks",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_stack_w_mm": {
+   "value": 110,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_depth_mm": {
+   "value": 12,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_height_mm": {
+   "value": 8,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_pitch_mm": {
+   "value": 1.0,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_thick_mm": {
+   "value": 0.1,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "fin_eff": {
+   "value": 0.95,
+   "unit": "fraction",
+   "basis": "assumed",
+   "low": 0.85,
+   "high": 0.98,
+   "note": ""
+  },
+  "vc_k_w": {
+   "value": 0.1,
+   "unit": "K/W",
+   "basis": "assumed",
+   "low": 0.05,
+   "high": 0.2,
+   "note": "vapour chamber, package lid to fins"
+  },
+  "die_k_cm2_w": {
+   "value": 0.25,
+   "unit": "K cm2/W",
+   "basis": "assumed",
+   "low": 0.12,
+   "high": 0.5,
+   "note": "junction to chamber: die, stacked SRAM, liquid metal"
+  },
+  "tj_max_c": {
+   "value": 95,
+   "unit": "C",
+   "basis": "design",
+   "note": ""
+  },
+  "ts_max_c": {
+   "value": 48,
+   "unit": "C",
+   "basis": "cited",
+   "source": "S5"
+  },
+  "bottom_gap_mm": {
+   "value": 1.0,
+   "unit": "mm",
+   "basis": "design",
+   "note": "air between chamber and bottom shell"
+  },
+  "shell_h_w_m2k": {
+   "value": 10,
+   "unit": "W/m2K",
+   "basis": "assumed",
+   "low": 7,
+   "high": 13,
+   "note": "natural convection plus radiation"
+  },
+  "heatsink_j_k": {
+   "value": 180,
+   "unit": "J/K",
+   "basis": "assumed",
+   "low": 120,
+   "high": 260,
+   "note": "chamber, fins, board and nearby shell"
+  },
+  "base_w_mm": {
+   "value": 356,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "base_d_mm": {
+   "value": 250,
+   "unit": "mm",
+   "basis": "design",
+   "note": ""
+  },
+  "display_px": {
+   "value": [
+    2560,
+    1600
+   ],
+   "unit": "px",
+   "basis": "design",
+   "note": ""
+  },
+  "display_hz": {
+   "value": 120,
+   "unit": "Hz",
+   "basis": "design",
+   "note": ""
+  },
+  "drive_active_w": {
+   "value": 5,
+   "unit": "W",
+   "basis": "cited",
+   "source": "S7"
+  },
+  "drive_idle_w": {
+   "value": 0.005,
+   "unit": "W",
+   "basis": "cited",
+   "source": "S7"
+  },
+  "module_mm": {
+   "value": [
+    78,
+    23
+   ],
+   "unit": "mm",
+   "basis": "cited",
+   "source": "S2"
+  }
+ },
+ "dies": {
+  "AGI": {
+   "name": "BriansAGIOptimizer",
+   "area_mm2": [
+    840,
+    858
+   ],
+   "l3_gib": 2.5
+  },
+  "CPU": {
+   "name": "BriansRISCV-256",
+   "area_mm2": [
+    805,
+    860
+   ],
+   "l3_gib": 2.0
+  },
+  "ARCH": {
+   "name": "BriansArch, 256 groups",
+   "area_mm2": [
+    415,
+    540
+   ],
+   "l3_gib": 0
+  },
+  "SUPER": {
+   "name": "BriansSupercompute",
+   "area_mm2": [
+    260,
+    630
+   ],
+   "l3_gib": 0
+  }
+ },
+ "lanes": {
+  "links": [
+   {
+    "a": "CPU",
+    "b": "AGI",
+    "width": 16
+   },
+   {
+    "a": "CPU",
+    "b": "ARCH",
+    "width": 16
+   },
+   {
+    "a": "AGI",
+    "b": "ARCH",
+    "width": 16
+   },
+   {
+    "a": "AGI",
+    "b": "SUPER",
+    "width": 16
+   },
+   {
+    "a": "CPU",
+    "b": "SUPER",
+    "width": 8
+   },
+   {
+    "a": "ARCH",
+    "b": "SUPER",
+    "width": 8
+   }
+  ],
+  "devices": [
+   {
+    "die": "AGI",
+    "name": "NVMe drive",
+    "width": 4
+   },
+   {
+    "die": "CPU",
+    "name": "NVMe drive",
+    "width": 4
+   },
+   {
+    "die": "ARCH",
+    "name": "NVMe drive",
+    "width": 4
+   },
+   {
+    "die": "SUPER",
+    "name": "NVMe drive",
+    "width": 4
+   },
+   {
+    "die": "CPU",
+    "name": "I/O hub (USB4, USB, audio, card reader)",
+    "width": 4
+   },
+   {
+    "die": "CPU",
+    "name": "Wi-Fi and Bluetooth",
+    "width": 1
+   },
+   {
+    "die": "ARCH",
+    "name": "Display controller",
+    "width": 4
+   }
+  ]
+ },
+ "modes": {
+  "Sleep (memory held)": {
+   "awake": [],
+   "logic": {},
+   "l3_gib": 0,
+   "mem_gbs": 0,
+   "link_gbs": 0,
+   "drives": 0,
+   "display": 0,
+   "other": 0.15,
+   "note": "lid closed, all dies off"
+  },
+  "Web and documents": {
+   "awake": [
+    "CPU",
+    "ARCH"
+   ],
+   "logic": {
+    "CPU": 1.8,
+    "ARCH": 0.8
+   },
+   "l3_gib": 0.25,
+   "mem_gbs": 6,
+   "link_gbs": 2,
+   "drives": 0.02,
+   "display": 2.5,
+   "other": 1.5,
+   "note": "8 of 256 cores, 150 nits"
+  },
+  "Video playback": {
+   "awake": [
+    "CPU",
+    "ARCH"
+   ],
+   "logic": {
+    "CPU": 0.8,
+    "ARCH": 3.0
+   },
+   "l3_gib": 0.25,
+   "mem_gbs": 12,
+   "link_gbs": 2,
+   "drives": 0.02,
+   "display": 3.0,
+   "other": 1.5,
+   "note": "decoded on BriansArch; no fixed-function decoder"
+  },
+  "Assistant working": {
+   "awake": [
+    "CPU",
+    "ARCH",
+    "AGI"
+   ],
+   "logic": {
+    "CPU": 3,
+    "ARCH": 1,
+    "AGI": 8
+   },
+   "l3_gib": 3.0,
+   "mem_gbs": 30,
+   "link_gbs": 8,
+   "drives": 0.1,
+   "display": 2.5,
+   "other": 2,
+   "note": "AGI die with its whole L3 on"
+  },
+  "3SAT solve": {
+   "awake": [
+    "CPU",
+    "ARCH",
+    "SUPER"
+   ],
+   "logic": {
+    "CPU": 3,
+    "ARCH": 0.8,
+    "SUPER": 30
+   },
+   "l3_gib": 1.0,
+   "mem_gbs": 40,
+   "link_gbs": 10,
+   "drives": 0.1,
+   "display": 2.5,
+   "other": 2.5,
+   "note": "Supercompute die only"
+  },
+  "Everything, 60 W": {
+   "awake": [
+    "CPU",
+    "ARCH",
+    "AGI",
+    "SUPER"
+   ],
+   "logic": "fill",
+   "l3_gib": 4.5,
+   "mem_gbs": 120,
+   "link_gbs": 60,
+   "drives": 0.5,
+   "display": 4,
+   "other": 3.5,
+   "note": "logic gets what memory, links and L3 leave"
+  }
+ },
+ "stack": {
+  "Lid": [
+   [
+    "Lid shell",
+    1.0
+   ],
+   [
+    "Cable and glue gap",
+    0.5
+   ],
+   [
+    "Panel",
+    2.6
+   ],
+   [
+    "Bezel and bumper",
+    0.6
+   ]
+  ],
+  "Package column": [
+   [
+    "Bottom shell",
+    1.0
+   ],
+   [
+    "Air gap",
+    1.0
+   ],
+   [
+    "Vapour chamber",
+    3.0
+   ],
+   [
+    "Liquid metal and lid tolerance",
+    0.2
+   ],
+   [
+    "Package (substrate, dies, stacked SRAM)",
+    3.0
+   ],
+   [
+    "Mainboard",
+    1.2
+   ],
+   [
+    "Gap",
+    0.6
+   ],
+   [
+    "Keyboard",
+    3.5
+   ],
+   [
+    "Top deck",
+    1.2
+   ]
+  ],
+  "Memory column": [
+   [
+    "Bottom shell",
+    1.0
+   ],
+   [
+    "Gap",
+    2.5
+   ],
+   [
+    "LPCAMM2 module and connector",
+    4.5
+   ],
+   [
+    "Mainboard",
+    1.2
+   ],
+   [
+    "Gap",
+    0.6
+   ],
+   [
+    "Keyboard",
+    3.5
+   ],
+   [
+    "Top deck",
+    1.2
+   ]
+  ],
+  "Fan column": [
+   [
+    "Bottom shell",
+    1.0
+   ],
+   [
+    "Inlet gap",
+    1.0
+   ],
+   [
+    "Fan",
+    8.0
+   ],
+   [
+    "Gap",
+    0.5
+   ],
+   [
+    "Keyboard",
+    3.5
+   ],
+   [
+    "Top deck",
+    1.2
+   ]
+  ],
+  "Battery column": [
+   [
+    "Bottom shell",
+    1.0
+   ],
+   [
+    "Swelling gap",
+    1.0
+   ],
+   [
+    "Battery pack",
+    8.0
+   ],
+   [
+    "Gap",
+    0.7
+   ],
+   [
+    "Palm rest and touchpad",
+    4.0
+   ]
+  ]
+ },
+ "interior_mm": [
+  348,
+  242
+ ],
+ "parts": [
+  {
+   "name": "Fins L",
+   "x": 0,
+   "y": 0,
+   "w": 110,
+   "h": 12,
+   "group": "cool"
+  },
+  {
+   "name": "Fins R",
+   "x": 238,
+   "y": 0,
+   "w": 110,
+   "h": 12,
+   "group": "cool"
+  },
+  {
+   "name": "Fan L",
+   "x": 0,
+   "y": 14,
+   "w": 78,
+   "h": 78,
+   "group": "cool"
+  },
+  {
+   "name": "Fan R",
+   "x": 270,
+   "y": 14,
+   "w": 78,
+   "h": 78,
+   "group": "cool"
+  },
+  {
+   "name": "Regulators",
+   "x": 114,
+   "y": 4,
+   "w": 120,
+   "h": 15,
+   "group": "power"
+  },
+  {
+   "name": "Package",
+   "x": 136.5,
+   "y": 22,
+   "w": 75,
+   "h": 75,
+   "group": "chip"
+  },
+  {
+   "name": "Mem AGI",
+   "x": 84,
+   "y": 20,
+   "w": 23,
+   "h": 78,
+   "group": "mem"
+  },
+  {
+   "name": "Mem CPU",
+   "x": 109.5,
+   "y": 20,
+   "w": 23,
+   "h": 78,
+   "group": "mem"
+  },
+  {
+   "name": "Mem ARCH",
+   "x": 215.5,
+   "y": 20,
+   "w": 23,
+   "h": 78,
+   "group": "mem"
+  },
+  {
+   "name": "Mem SUPER",
+   "x": 241,
+   "y": 20,
+   "w": 23,
+   "h": 78,
+   "group": "mem"
+  },
+  {
+   "name": "NVMe AGI",
+   "x": 4,
+   "y": 102,
+   "w": 84,
+   "h": 22,
+   "group": "disk"
+  },
+  {
+   "name": "NVMe CPU",
+   "x": 91,
+   "y": 102,
+   "w": 84,
+   "h": 22,
+   "group": "disk"
+  },
+  {
+   "name": "NVMe ARCH",
+   "x": 178,
+   "y": 102,
+   "w": 84,
+   "h": 22,
+   "group": "disk"
+  },
+  {
+   "name": "NVMe SUPER",
+   "x": 265,
+   "y": 102,
+   "w": 83,
+   "h": 22,
+   "group": "disk"
+  },
+  {
+   "name": "Charger and USB-C power",
+   "x": 30,
+   "y": 126,
+   "w": 100,
+   "h": 16,
+   "group": "power"
+  },
+  {
+   "name": "I/O hub",
+   "x": 134,
+   "y": 126,
+   "w": 40,
+   "h": 16,
+   "group": "io"
+  },
+  {
+   "name": "Display controller",
+   "x": 178,
+   "y": 126,
+   "w": 50,
+   "h": 16,
+   "group": "io"
+  },
+  {
+   "name": "Embedded controller",
+   "x": 232,
+   "y": 126,
+   "w": 40,
+   "h": 16,
+   "group": "io"
+  },
+  {
+   "name": "Wi-Fi",
+   "x": 276,
+   "y": 126,
+   "w": 16,
+   "h": 16,
+   "group": "io"
+  },
+  {
+   "name": "Ports L",
+   "x": 0,
+   "y": 127,
+   "w": 27,
+   "h": 73,
+   "group": "io"
+  },
+  {
+   "name": "Ports R",
+   "x": 321,
+   "y": 127,
+   "w": 27,
+   "h": 73,
+   "group": "io"
+  },
+  {
+   "name": "Speaker L",
+   "x": 0,
+   "y": 203,
+   "w": 27,
+   "h": 37,
+   "group": "audio"
+  },
+  {
+   "name": "Speaker R",
+   "x": 321,
+   "y": 203,
+   "w": 27,
+   "h": 37,
+   "group": "audio"
+  },
+  {
+   "name": "Battery",
+   "x": 30,
+   "y": 144,
+   "w": 288,
+   "h": 96,
+   "group": "battery"
+  }
+ ],
+ "mass_g": [
+  [
+   "Package with lid",
+   90
+  ],
+  [
+   "Vapour chamber, fins, fans",
+   260
+  ],
+  [
+   "Mainboard and regulators",
+   190
+  ],
+  [
+   "4 memory modules",
+   60
+  ],
+  [
+   "4 drives",
+   32
+  ],
+  [
+   "Display and lid",
+   560
+  ],
+  [
+   "Base shell and deck (aluminium)",
+   560
+  ],
+  [
+   "Keyboard and touchpad",
+   190
+  ],
+  [
+   "Speakers, ports, cables, screws",
+   130
+  ]
+ ],
+ "sources": {
+  "S1": [
+   "64 GB LPCAMM2 at 8,533 MT/s",
+   "https://www.innodisk.com/products/dram-modules/ddr5/lpcamm2"
+  ],
+  "S2": [
+   "LPCAMM2: 78 x 23 mm, four x32 packages (IEEE); 128-bit bus",
+   "https://ieeexplore.ieee.org/document/10875178"
+  ],
+  "S3": [
+   "Micron LPDDR5X CAMM2 brief: 4 pJ/bit, 12.4 x 15.0 mm packages",
+   "https://smtnet.com/library/files/upload/lpddr5x-camm2-technical-brief.pdf"
+  ],
+  "S4": [
+   "FAA: 0-100 Wh allowed, 101-160 Wh needs airline approval",
+   "https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries"
+  ],
+  "S5": [
+   "UL brief on IEC 62368-1: 48 C for contact over 1 minute",
+   "https://japan.ul.com/wp-content/uploads/sites/27/2014/06/1_techbrief_touchtemp.pdf"
+  ],
+  "S6": [
+   "USB PD 3.1: 28 V, 36 V and 48 V at 5 A (140, 180, 240 W)",
+   "https://usb.org/node/261"
+  ],
+  "S7": [
+   "Dell 4 TB M.2 2280: 5 W active, 5 mW idle (L1.2)",
+   "https://www.manualslib.com/manual/3080590/Dell-P154g.html?page=29"
+  ],
+  "S8": [
+   "BGA NVMe tops out at 1 TB (BIWIN EP400)",
+   "https://en.biwin.com.cn/product/detail/45"
+  ],
+  "S9": [
+   "Same laptop, 150 nits: 26.6 h with IPS, 10.3 h with OLED",
+   "https://www.notebookcheck.net/Dell-XPS-16-OLED-configuration-brings-some-interesting-advantages-and-disadvantages.1272153.0.html"
+  ],
+  "S10": [
+   "16-inch MacBook Pro: 355.7 x 248.1 x 16.8 mm, 100 Wh",
+   "https://support.apple.com/111901"
+  ]
+ }
+}

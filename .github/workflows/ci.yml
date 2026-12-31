@@ -1,0 +1,17 @@
+name: BriansLaptop CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  check-design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Design rules and generated documents
+        run: python3 tools/laptop_calc.py --check
+      - name: Tests
+        run: python3 -m unittest discover tests
