@@ -6,13 +6,13 @@ Ordered by what blocks the most.
 
 1. **The processors do not exist.** The eight dies are RTL and specifications at different stages. Package 1's are
    2,320-2,888 mm2 of N2-class silicon by the die repositories' own estimates, two of them near the largest size a
-   single exposure can make. This is data-centre-class silicon, and will cost accordingly. Package 2's dies have no
-   area or power estimate at all: the 220-540 mm2 and the watts used here are guesses.
-   *Next step:* synthesise each die, package 2 first, and replace the assumptions here with real numbers.
-2. **The screen keeps four dies awake.** Linux runs in package 1 and the screens hang off package 2, and the only way between
-   them is BriansArch and BriansOmnibus 0. Showing a web page therefore wakes both. This is most of the
-   hour of battery life lost since v0.1, and it depends on BriansArch keeping its link alive with its computing groups off.
-   *Next step:* give the package link its own always-on corner of the die, or move it to BriansRISCV-256, which is awake anyway.
+   single exposure can make. This is data-centre-class silicon, and will cost accordingly. Package 2's dies have
+   been through synthesis: about 24 mm2 each, nearly all of it memory and PCIe interfaces.
+   *Next step:* synthesise package 1's dies the same way.
+2. **The graphics die is about 70 times too slow.** The built-in screen needs BWGFGPU to run at 541 MHz. As written it could run at
+   about 8 MHz: its rasteriser does 86 divisions of 96-bit numbers in a single clock cycle. Its shader cores (about 170 MHz)
+   come next. *Next step:* divide over many cycles in BWGFGPU, then synthesise again.
+   *Closed since v0.2:* the package link moved to the CPU die, so a screen keeps three dies awake, not four.
 3. **No USB or low-speed I/O.** None of the chip repositories contains USB, I2C or SPI. The laptop assumes a separate
    I/O hub over PCIe. *Closed since v0.1:* BWGFGPU drives the screens, so no display controller has to be found.
 4. **PCIe lanes.** Package 1 must let two x16 links split into x8 and bring the freed lanes out (see
@@ -42,5 +42,8 @@ Ordered by what blocks the most.
 
 ## Weakest numbers
 
-The per-use watts in `spec/laptop.json` (for example 1.8 W for eight active CPU cores) are targets with nothing
+Package 2's logic power is now measured activity on synthesised gates, scaled to N2. It does not count the extra switching inside
+long unpipelined paths, and assumes the clock problem above is fixed.
+
+For package 1, the per-use watts in `spec/laptop.json` (for example 1.8 W for eight active CPU cores) are targets with nothing
 measured behind them, and battery life follows directly from them.

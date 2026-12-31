@@ -80,13 +80,20 @@ class Laptop(unittest.TestCase):
             self.assertEqual(len(pairs), 6, "every die links to the other three")
         one = lc.dies_in(self.spec, 1)
         self.assertEqual(sum((k["a"] in one) != (k["b"] in one) for k in self.spec["lanes"]["links"]), 1)
-        self.assertEqual(lc.full_link_gbs(self.spec, self.v), 2057)      # 136 lanes: 8.5 x16 links x 242 GB/s
-        # a die that is awake needs an awake path: package 2 is reached through BriansArch and BriansOmnibus 0
+        self.assertEqual(lc.full_link_gbs(self.spec, self.v), 1936)      # 128 lanes: 8 x16 links x 242 GB/s
+        # a die that is awake needs an awake path: package 2 is reached through the CPU die and BriansOmnibus 0
         for name, m in self.spec["modes"].items():
             if any(d in m["awake"] for d in ("OMNI0", "OMNI1", "GFX0", "GFX1")):
-                self.assertTrue({"ARCH", "OMNI0"} <= set(m["awake"]), name)
+                self.assertTrue({"CPU", "OMNI0"} <= set(m["awake"]), name)
             if m["display"]:
                 self.assertIn("GFX0", m["awake"], name)
+
+    def test_a_screen_keeps_only_three_dies_awake(self):
+        self.assertEqual(self.spec["modes"]["Web and documents"]["awake"], ["CPU", "OMNI0", "GFX0"])
+
+    def test_the_slow_graphics_die_is_reported(self):
+        self.assertEqual(len(lc.open_problems(self.spec, self.v)), 1)
+        self.assertEqual(lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=600)), [])
 
     def test_inputs_are_labelled(self):
         for key, p in self.spec["params"].items():

@@ -17,15 +17,15 @@ Positions are in `spec/laptop.json` in millimetres from the hinge-side left corn
 ## PCIe lanes
 
 PACKAGE.md uses all 52 lanes of every package 1 die: three x16 links and one drive. Nothing is left for
-package 2, USB or Wi-Fi. The laptop therefore runs two of the links to BriansSupercompute at x8.
-Those are the ones to narrow because a 3SAT job sends a small problem and returns a small answer. On BriansArch the
-freed lanes become the link to package 2. Package 2 dies get 32 lanes each, a choice made here.
+package 2, USB or Wi-Fi. The laptop therefore runs three links at x8: the CPU die's to BriansSupercompute and to BriansArch,
+and the one between those two. A 3SAT job sends a small problem and returns a small answer, and BriansArch keeps its
+full link to the AGI die. On the CPU die the freed lanes become the link to package 2, the I/O hub and Wi-Fi. Package 2 dies get 32 lanes each, a choice made here.
 
 | Die | Links to other dies | Drive | Laptop devices | Lanes used |
 |---|---|---|---|---|
-| BriansRISCV-256 | AGI x16, Arch x16, Supercompute **x8** | x4 | I/O hub x4, Wi-Fi x1 | 49 |
+| BriansRISCV-256 | AGI x16, Arch **x8**, Supercompute **x8**, package 2 **x8** | x4 | I/O hub x4, Wi-Fi x1 | 49 |
 | BriansAGIOptimizer | CPU x16, Arch x16, Supercompute x16 | x4 | none | 52 |
-| BriansArch | CPU x16, AGI x16, Supercompute **x8**, package 2 **x8** | x4 | none | 52 |
+| BriansArch | CPU **x8**, AGI x16, Supercompute **x8** | x4 | none | 36 |
 | BriansSupercompute | AGI x16, CPU **x8**, Arch **x8** | x4 | none | 36 |
 | BriansOmnibus 0 | 3 x8 in package 2, package 1 **x8** | none | none | 32 |
 | BriansOmnibus 1 | 3 x8 in package 2 | none | none | 24 |
@@ -49,12 +49,12 @@ USB-C (either side, up to 36 V 5 A) --> charger --+--> system rail, 12-17.4 V
   5 phases       5 phases       5 phases      core, 5 ph.     memory and PHY rails
 ```
 
-- Package 2 adds four rails of 2 phases, in two strips beside it.
+- Package 2 adds four rails of 1 phase, in two strips beside it.
 - Each core rail switches off completely. A package 1 rail is sized for one die taking 85% of a 90 W burst: 128 A at 0.6 V.
-  A package 2 rail is sized for 30 W: 50 A.
+  A package 2 rail is sized for 10 W: 17 A.
 - The embedded controller runs from an always-on 3.3 V rail and starts the CPU die first.
 - Order: always-on, 5 V and 3.3 V, memory, CPU PHYs, CPU core, reset release. The CPU die then starts the
-  others on demand; BriansArch's link, BriansOmnibus 0 and BWGFGPU 0 come first, because the screen needs them.
+  others on demand; BriansOmnibus 0 and BWGFGPU 0 come first, because the screen needs them.
 - If the charger is removed under load, a hardware signal cuts the packages to 60 W without waiting for software.
 
 ## Cooling
@@ -67,7 +67,7 @@ air out at the back.
 |---|---|
 | Air drawn in | 28 C |
 | Vapour chamber | 50 C |
-| Hottest die (a 50 mm2 BriansOmnibus at its 30 W cap) | 71 C |
+| Hottest die (a 14 mm2 BriansOmnibus at its 10 W cap) | 74 C |
 | Underside | 43 C |
 
 Three things make this uncertain. Package 2's heat must cross package 1's to reach the fins. The chamber narrows to about 19 mm along the hinge edge, where each side

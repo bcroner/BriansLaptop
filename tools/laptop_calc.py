@@ -242,6 +242,15 @@ def checks(spec, v):
     ]
 
 
+def open_problems(spec, v):
+    """Things the design needs that its parts cannot do yet. Listed, not failed: the fix is in another repository."""
+    need = pixel_clock_mhz(v)
+    out = []
+    if v["gfx_clock_mhz"] < need:
+        out.append(f"The built-in screen needs BWGFGPU to run at {need:.0f} MHz. As written it can run at about {v['gfx_clock_mhz']} MHz.")
+    return out
+
+
 # ---------------------------------------------------------------- sensitivity
 def sensitivity(spec):
     base = values(spec)
@@ -273,6 +282,7 @@ def report(spec):
          "not measurements: none of the eight dies has been manufactured.", "", "## Design rules", "",
          "| Rule | Result | Value |", "|---|---|---|"]
     L += [f"| {n} | {'pass' if ok else '**FAIL**'} | {d} |" for n, ok, d in checks(spec, v)]
+    L += ["", "## Not possible yet", ""] + [f"- {x}" for x in open_problems(spec, v)]
     L += ["", "## Power and battery life", "",
           "Watts. \"From battery\" includes conversion loss.", "",
           "| Use | Logic | L3 | Memory | Links | Drives | Screen | Other | From battery | Battery life |",
@@ -306,7 +316,7 @@ def report(spec):
           f"- Battery: {v['battery_series']} cells in series, {e['pack_v']:.1f} V, {e['pack_ah']:.2f} Ah.",
           f"- Full load plus {v['charge_w']} W of charging: {e['adapter']:.0f} W, so a {e['tier'][0]} W USB-C charger ({e['tier'][1]} V, 5 A).",
           f"- Core supply: one die in a burst can draw {e['rail_a']:.0f} A, which needs {e['phases']} regulator phases. Package 1's four rails: {4 * e['phases']} phases.",
-          f"- A package 2 die draws at most {e['p2_rail_a']:.0f} A: {e['p2_phases']} phases, {4 * e['p2_phases']} for the four.",
+          f"- A package 2 die draws at most {e['p2_rail_a']:.0f} A: {e['p2_phases']} phase{'s' if e['p2_phases'] > 1 else ''}, {4 * e['p2_phases']} for the four.",
           f"- Built-in screen: {pixel_clock_mhz(v):.0f} MHz pixel clock, 24-bit colour.",
           "", "## Size and weight", "",
           f"- {v['base_w_mm']} x {v['base_d_mm']} x {m['total']:.1f} mm closed (base {m['base']:.1f}, lid {m['columns']['Lid']:.1f}, lid depth {v['lid_d_mm']}).",

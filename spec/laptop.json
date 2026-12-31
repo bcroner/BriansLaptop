@@ -1,6 +1,6 @@
 {
  "name": "BriansLaptop",
- "version": "0.2",
+ "version": "0.3",
  "params": {
   "package_sustained_w": {
    "value": 60,
@@ -349,10 +349,10 @@
    "note": "each package 2 die: 3 x8 links, and x8 for the package link on BriansOmnibus 0"
   },
   "p2_die_max_w": {
-   "value": 30,
+   "value": 10,
    "unit": "W",
    "basis": "design",
-   "note": "most that one package 2 die may draw; sizes its supply"
+   "note": "most that one package 2 die may draw, its memory and links included; sizes its supply"
   },
   "link_on_w": {
    "value": 0.08,
@@ -381,6 +381,12 @@
    "unit": "mm",
    "basis": "design",
    "note": "hinge set 29 mm in from the back edge"
+  },
+  "gfx_clock_mhz": {
+   "value": 8,
+   "unit": "MHz",
+   "basis": "package-spec",
+   "note": "what BWGFGPU could run at as written: its rasteriser divides in one cycle (BriansChip docs/PACKAGE2_SIZE.md)"
   }
  },
  "dies": {
@@ -424,8 +430,8 @@
    "name": "BriansOmnibus 0",
    "package": 2,
    "area_mm2": [
-    50,
-    120
+    16,
+    41
    ],
    "l3_gib": 0
   },
@@ -433,8 +439,8 @@
    "name": "BriansOmnibus 1",
    "package": 2,
    "area_mm2": [
-    50,
-    120
+    14,
+    36
    ],
    "l3_gib": 0
   },
@@ -442,8 +448,8 @@
    "name": "BWGFGPU 0",
    "package": 2,
    "area_mm2": [
-    60,
-    150
+    15,
+    37
    ],
    "l3_gib": 0
   },
@@ -451,8 +457,8 @@
    "name": "BWGFGPU 1",
    "package": 2,
    "area_mm2": [
-    60,
-    150
+    15,
+    37
    ],
    "l3_gib": 0
   }
@@ -467,7 +473,7 @@
    {
     "a": "CPU",
     "b": "ARCH",
-    "width": 16
+    "width": 8
    },
    {
     "a": "AGI",
@@ -520,7 +526,7 @@
     "width": 8
    },
    {
-    "a": "ARCH",
+    "a": "CPU",
     "b": "OMNI0",
     "width": 8
    }
@@ -574,15 +580,13 @@
   "Web and documents": {
    "awake": [
     "CPU",
-    "ARCH",
     "OMNI0",
     "GFX0"
    ],
    "logic": {
     "CPU": 1.8,
-    "ARCH": 0.2,
-    "OMNI0": 0.2,
-    "GFX0": 0.9
+    "OMNI0": 0.1,
+    "GFX0": 0.15
    },
    "l3_gib": 0.25,
    "mem_gbs": 6,
@@ -590,8 +594,8 @@
    "drives": 0.02,
    "display": 2.5,
    "other": 1.5,
-   "note": "8 of 256 cores, 150 nits; BriansArch and BriansOmnibus 0 only pass messages",
-   "links_on": 3
+   "note": "8 of 256 cores, 150 nits; BriansArch off",
+   "links_on": 2
   },
   "Video playback": {
    "awake": [
@@ -603,8 +607,8 @@
    "logic": {
     "CPU": 0.8,
     "ARCH": 3.0,
-    "OMNI0": 0.2,
-    "GFX0": 0.6
+    "OMNI0": 0.1,
+    "GFX0": 0.15
    },
    "l3_gib": 0.25,
    "mem_gbs": 14,
@@ -618,17 +622,15 @@
   "Assistant working": {
    "awake": [
     "CPU",
-    "ARCH",
     "OMNI0",
     "GFX0",
     "AGI"
    ],
    "logic": {
     "CPU": 3,
-    "ARCH": 0.4,
     "AGI": 8,
-    "OMNI0": 0.2,
-    "GFX0": 0.9
+    "OMNI0": 0.1,
+    "GFX0": 0.15
    },
    "l3_gib": 3.0,
    "mem_gbs": 30,
@@ -637,12 +639,11 @@
    "display": 2.5,
    "other": 2,
    "note": "AGI die with its whole L3 on",
-   "links_on": 5
+   "links_on": 3
   },
   "3D graphics": {
    "awake": [
     "CPU",
-    "ARCH",
     "OMNI0",
     "OMNI1",
     "GFX0",
@@ -650,35 +651,32 @@
    ],
    "logic": {
     "CPU": 4,
-    "ARCH": 0.4,
-    "OMNI0": 2,
-    "OMNI1": 2,
-    "GFX0": 12,
-    "GFX1": 12
+    "OMNI0": 0.1,
+    "OMNI1": 0.1,
+    "GFX0": 0.3,
+    "GFX1": 0.3
    },
    "l3_gib": 0.5,
-   "mem_gbs": 80,
-   "link_gbs": 20,
-   "links_on": 9,
+   "mem_gbs": 30,
+   "link_gbs": 10,
+   "links_on": 7,
    "drives": 0.1,
    "display": 4,
    "other": 2.5,
-   "note": "each GPU draws half of the frame"
+   "note": "each GPU draws half of the frame; eight small shader cores each"
   },
   "3SAT solve": {
    "awake": [
     "CPU",
-    "ARCH",
     "OMNI0",
     "GFX0",
     "SUPER"
    ],
    "logic": {
     "CPU": 3,
-    "ARCH": 0.2,
     "SUPER": 30,
-    "OMNI0": 0.2,
-    "GFX0": 0.9
+    "OMNI0": 0.1,
+    "GFX0": 0.15
    },
    "l3_gib": 1.0,
    "mem_gbs": 40,
@@ -687,7 +685,7 @@
    "display": 2.5,
    "other": 2.5,
    "note": "Supercompute die only",
-   "links_on": 5
+   "links_on": 3
   },
   "Everything, 60 W": {
    "awake": [
@@ -1212,7 +1210,8 @@
  "screens": [
   {
    "name": "built-in",
-   "die": "GFX0"
+   "die": "GFX0",
+   "need": "2560 x 1600 at 120 Hz"
   },
   {
    "name": "USB-C",

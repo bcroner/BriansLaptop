@@ -1,5 +1,25 @@
 # Changes
 
+## v0.3: package link on the CPU die, package 2 measured
+
+| | v0.2 | v0.3 |
+|---|---|---|
+| Package link ends at | BriansArch | BriansRISCV-256 |
+| Dies awake for a web page | 4 | 3 |
+| Package 2 dies, total | 220-540 mm2, guessed | 60-151 mm2, from synthesis |
+| Each graphics die drawing | 12 W, guessed | 0.3 W, from synthesis |
+| Web and documents | 9.8 h | 11.3 h: 0.4 h from the move, the rest from replacing guesses |
+| 3D graphics | 1.8 h | 5.1 h |
+
+Lessons:
+
+- **Low power here means little graphics.** BWGFGPU has eight small shader cores, so it draws little power because it does
+  little work: at most tens of billions of operations a second, where laptop graphics today do trillions. The power budget
+  has room for a far larger one.
+- **Four small dies are mostly interfaces.** Each package 2 die is about 24 mm2, of which its processor is about 1 mm2 or less. Joining
+  them into fewer dies would save most of the silicon.
+- **Synthesise early.** Every simulation passed while the rasteriser was about 70 times too slow for its screen. One synthesis run showed it.
+
 ## v0.2: two packages, eight dies
 
 | | v0.1 | v0.2 |

@@ -10,7 +10,7 @@ Wi-Fi and Bluetooth,1,"M.2 1216 solder-down, PCIe x1, Linux driver in mainline",
 Embedded controller,1,"Always-on microcontroller: keyboard, fans, lid, battery, power sequencing",Common type; part not chosen,
 USB-C power controller and charger,1,"USB PD 3.1 EPR sink, 36 V 5 A, 4-cell buck-boost",Sold today,Example: TI TPS26750 with BQ25756
 Battery pack,1,"4S pouch cells, 99.5 Wh, 288 x 96 x 8 mm, with protection board and fuse",Custom pack,Pack maker
-Core regulators,28,"Smart power stage and low-profile inductor, 30 A continuous, 3.2 mm maximum height",Common type; part not chosen,
+Core regulators,24,"Smart power stage and low-profile inductor, 30 A continuous, 3.2 mm maximum height",Common type; part not chosen,
 Vapour chamber,1,"Copper, 3 mm, both package areas plus rear strip to both fin stacks",Custom,Thermal supplier
 Fin stack,2,"110 x 12 x 8 mm, 0.1 mm fins at 1.0 mm pitch",Custom,Thermal supplier
 Fan,2,"78 x 78 x 8 mm blower",Common type; part not chosen,

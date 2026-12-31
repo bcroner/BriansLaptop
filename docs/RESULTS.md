@@ -12,16 +12,20 @@ not measurements: none of the eight dies has been manufactured.
 | No parts overlap or leave the case | pass | 33 parts placed |
 | Memory bays match the module size | pass | 8 bays |
 | Memory is still 256 GB in all | pass | 8 x 32 GB |
-| Each package holds its four dies | pass | 2,320-2,888 mm2 on 5,625 mm2; 220-540 mm2 on 2,025 mm2 |
-| No die uses more PCIe lanes than it has | pass | CPU 49/52, AGI 52/52, SUPER 36/52, ARCH 52/52, OMNI0 32/32, OMNI1 24/32, GFX0 24/32, GFX1 24/32 |
+| Each package holds its four dies | pass | 2,320-2,888 mm2 on 5,625 mm2; 60-151 mm2 on 2,025 mm2 |
+| No die uses more PCIe lanes than it has | pass | CPU 49/52, AGI 52/52, SUPER 36/52, ARCH 36/52, OMNI0 32/32, OMNI1 24/32, GFX0 24/32, GFX1 24/32 |
 | Only BWGFGPU dies drive screens | pass | built-in: GFX0, USB-C: GFX1 |
 | Built-in screen fits BWGFGPU's one-pixel-per-clock output | pass | 541 of 600 MHz |
-| 60 W sustained at 25 C: chip below 95 C | pass | 71 C |
+| 60 W sustained at 25 C: chip below 95 C | pass | 74 C |
 | 60 W sustained at 25 C: underside at or below 48 C | pass | 43.4 C |
 | One USB-C charger runs and charges it | pass | needs 151 W, so 180 W |
 | Battery can carry full load below 1.2C | pass | 0.87C |
-| Web and documents: 8 hours or more | pass | 9.8 h |
+| Web and documents: 8 hours or more | pass | 11.3 h |
 | Closed thickness 20 mm or less | pass | 19.9 mm |
+
+## Not possible yet
+
+- The built-in screen needs BWGFGPU to run at 541 MHz. As written it can run at about 8 MHz.
 
 ## Power and battery life
 
@@ -30,20 +34,20 @@ Watts. "From battery" includes conversion loss.
 | Use | Logic | L3 | Memory | Links | Drives | Screen | Other | From battery | Battery life |
 |---|---|---|---|---|---|---|---|---|---|
 | Sleep (memory held) | 0.0 | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 | 0.1 | 0.4 | 10 days |
-| Web and documents | 3.1 | 0.1 | 0.8 | 0.3 | 0.4 | 2.5 | 1.5 | 9.7 | 9.8 h |
-| Video playback | 4.6 | 0.1 | 1.2 | 0.3 | 0.4 | 3.0 | 1.5 | 12.5 | 7.6 h |
-| Assistant working | 12.5 | 1.5 | 2.2 | 0.6 | 2.0 | 2.5 | 2.0 | 25.9 | 3.6 h |
-| 3D graphics | 32.4 | 0.3 | 5.1 | 1.2 | 2.0 | 4.0 | 2.5 | 52.7 | 1.8 h |
-| 3SAT solve | 34.3 | 0.5 | 2.8 | 0.6 | 2.0 | 2.5 | 2.5 | 50.3 | 1.9 h |
+| Web and documents | 2.0 | 0.1 | 0.7 | 0.2 | 0.4 | 2.5 | 1.5 | 8.4 | 11.3 h |
+| Video playback | 4.0 | 0.1 | 1.2 | 0.3 | 0.4 | 3.0 | 1.5 | 11.9 | 8.0 h |
+| Assistant working | 11.2 | 1.5 | 2.1 | 0.4 | 2.0 | 2.5 | 2.0 | 24.3 | 3.9 h |
+| 3D graphics | 4.8 | 0.3 | 2.2 | 0.8 | 2.0 | 4.0 | 2.5 | 18.4 | 5.1 h |
+| 3SAT solve | 33.2 | 0.5 | 2.7 | 0.5 | 2.0 | 2.5 | 2.5 | 48.8 | 1.9 h |
 | Everything, 60 W | 47.8 | 2.3 | 7.4 | 2.5 | 10.0 | 4.0 | 3.5 | 86.1 | 1.1 h |
 
 ## What full-speed I/O would cost
 
 | | Bandwidth | Power |
 |---|---|---|
-| All 13 links between dies as wired, both ways | 2,057 GB/s | 49 W |
+| All 13 links between dies as wired, both ways | 1,936 GB/s | 46 W |
 | All 8 memory modules | 1,092 GB/s (137 per die) | 61 W |
-| Together | | **111 W** of a 60 W budget |
+| Together | | **108 W** of a 60 W budget |
 
 ## Heat
 
@@ -56,7 +60,7 @@ Largest power, both packages together, that can run forever, by room temperature
 | 30 C | 59 W | 39 W |
 | 35 C | 40 W | 26 W |
 
-At 60 W and 25 C: vapour chamber 50 C, hottest chip 71 C, underside 43.4 C. The underside, not the chip, sets the limit.
+At 60 W and 25 C: vapour chamber 50 C, hottest chip 74 C, underside 43.4 C. The underside, not the chip, sets the limit.
 A 90 W burst starting from 30 W lasts about 102 s before the underside reaches 48 C.
 
 ## Electrical
@@ -64,7 +68,7 @@ A 90 W burst starting from 30 W lasts about 102 s before the underside reaches 4
 - Battery: 4 cells in series, 15.5 V, 6.43 Ah.
 - Full load plus 65 W of charging: 151 W, so a 180 W USB-C charger (36 V, 5 A).
 - Core supply: one die in a burst can draw 128 A, which needs 5 regulator phases. Package 1's four rails: 20 phases.
-- A package 2 die draws at most 50 A: 2 phases, 8 for the four.
+- A package 2 die draws at most 17 A: 1 phase, 4 for the four.
 - Built-in screen: 541 MHz pixel clock, 24-bit colour.
 
 ## Size and weight
@@ -82,23 +86,24 @@ A 90 W burst starting from 30 W lasts about 102 s before the underside reaches 4
 
 ## Which assumptions matter most
 
-Baseline: 9.8 h of web use and 77 W sustained at 25 C. Each row moves one assumption across its range.
+Baseline: 11.3 h of web use and 77 W sustained at 25 C. Each row moves one assumption across its range.
 
 | Assumption | Range | Web use, h | Sustained, W |
 |---|---|---|---|
-| `air_flow_max_l_s` | 2.4-4.2 L/s | 9.8 to 9.8 | 65 to 86 |
-| `shell_h_w_m2k` | 7-13 W/m2K | 9.8 to 9.8 | 70 to 84 |
-| `inlet_rise_k` | 1-6 K | 9.8 to 9.8 | 82 to 69 |
-| `battery_usable` | 0.9-0.98 fraction | 9.2 to 10.1 | 77 to 77 |
-| `conversion_eff` | 0.86-0.93 fraction | 9.3 to 10.1 | 77 to 77 |
-| `fin_eff` | 0.85-0.98 fraction | 9.8 to 9.8 | 73 to 78 |
-| `mem_awake_w` | 0.05-0.2 W/die | 9.9 to 9.3 | 77 to 77 |
-| `link_on_w` | 0.03-0.2 W/link | 9.9 to 9.4 | 77 to 77 |
-| `sram_on_pw_bit` | 20-200 pW/bit | 9.9 to 9.4 | 77 to 77 |
-| `mem_selfrefresh_w` | 0.008-0.055 W/die | 9.8 to 9.6 | 77 to 77 |
-| `mem_phy_pj_bit` | 1.5-5 pJ/bit | 9.8 to 9.6 | 77 to 77 |
-| `link_pj_bit` | 1-6 pJ/bit | 9.8 to 9.7 | 77 to 77 |
+| `air_flow_max_l_s` | 2.4-4.2 L/s | 11.3 to 11.3 | 65 to 86 |
+| `shell_h_w_m2k` | 7-13 W/m2K | 11.3 to 11.3 | 70 to 84 |
+| `inlet_rise_k` | 1-6 K | 11.3 to 11.3 | 82 to 69 |
+| `die_k_cm2_w` | 0.12-0.5 K cm2/W | 11.3 to 11.3 | 77 to 67 |
+| `battery_usable` | 0.9-0.98 fraction | 10.7 to 11.7 | 77 to 77 |
+| `conversion_eff` | 0.86-0.93 fraction | 10.8 to 11.7 | 77 to 77 |
+| `fin_eff` | 0.85-0.98 fraction | 11.3 to 11.3 | 73 to 78 |
+| `mem_awake_w` | 0.05-0.2 W/die | 11.5 to 10.8 | 77 to 77 |
+| `sram_on_pw_bit` | 20-200 pW/bit | 11.4 to 10.9 | 77 to 77 |
+| `link_on_w` | 0.03-0.2 W/link | 11.5 to 11.0 | 77 to 77 |
+| `mem_selfrefresh_w` | 0.008-0.055 W/die | 11.4 to 11.1 | 77 to 77 |
+| `mem_phy_pj_bit` | 1.5-5 pJ/bit | 11.4 to 11.2 | 77 to 77 |
+| `link_pj_bit` | 1-6 pJ/bit | 11.4 to 11.2 | 77 to 77 |
 
-With every assumption at its worst or best end at once: 7.6 to 11.1 h, and 50 to 101 W.
+With every assumption at its worst or best end at once: 8.8 to 12.9 h, and 43 to 101 W.
 
 The per-use logic, screen and "other" watts in `spec/laptop.json` are also assumptions, and are not varied here.

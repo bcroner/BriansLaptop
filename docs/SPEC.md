@@ -1,4 +1,4 @@
-# BriansLaptop specification v0.2
+# BriansLaptop specification v0.3
 
 Calculated values come from [RESULTS.md](RESULTS.md). Source numbers (S1 and so on) are listed at the end.
 
@@ -8,8 +8,8 @@ Two packages of four dies. Each die links to the other three in its package, and
 
 | Package | Die | Job in the laptop | When it is on |
 |---|---|---|---|
-| 1 | BriansRISCV-256 | Boots Linux, runs applications | Always; normally 8 of 256 cores |
-| 1 | BriansArch, 256 groups | All general GPU computing, video decoding (AGSI programs) | On request; its link to package 2 whenever a screen is on |
+| 1 | BriansRISCV-256 | Boots Linux, runs applications; holds the link to package 2 | Always; normally 8 of 256 cores |
+| 1 | BriansArch, 256 groups | All general GPU computing, video decoding (AGSI programs) | On request |
 | 1 | BriansAGIOptimizer | Assistant (RZNAI_AGI) | On request |
 | 1 | BriansSupercompute | 3SAT solving | On request |
 | 2 | BriansOmnibus 0 | Drives the graphics dies; passes messages between the packages | Whenever a screen is on |
@@ -25,10 +25,10 @@ The two packages share **60 W sustained and 90 W in bursts**, which covers dies,
 the case can cool; adding a second package does not add any.
 
 **The eight dies cannot all run flat out.** Moving data at full speed over every link and memory module
-would use about 111 W by itself. So:
+would use about 108 W by itself. So:
 
 1. The power manager gives one package 1 die at a time the large share, up to 85% of a burst. A package 2 die is
-   capped at 30 W.
+   capped at 10 W, its memory and links included.
 2. Links sleep (PCIe L1) when idle and train only as wide and as fast as the traffic needs.
 3. L3 is powered in slices. Web use keeps 256 MiB on; the assistant turns on the AGI die's full 2.5 GiB.
 
@@ -57,6 +57,8 @@ life: one 2026 16-inch laptop tested with both ran 26.6 hours with IPS and 10.3 
   600 MHz that HDMI 2.0 parts accept (S11), so an HDMI-to-eDP bridge chip can sit between them. At this resolution
   120 Hz is close to the most one output can do.
 - The external screen can be up to 4K at 60 Hz (594 MHz).
+- **Not possible yet:** BWGFGPU as written could run at about 8 MHz, not 541, because its rasteriser does 96-bit divisions in a
+  single cycle ([PACKAGE2_SIZE.md](https://github.com/bcroner/BriansChip/blob/second-package/docs/PACKAGE2_SIZE.md)).
 - Frames are drawn in windows of up to 128 x 128 pixels, 260 for a full screen. The driver splits them between
   the two GPUs in 3D use.
 
@@ -90,8 +92,8 @@ sensor on the bottom shell, without relying on Linux.
 ## 8. Software
 
 - Linux on the BriansRISCV-256 die; the other package 1 dies appear as PCIe devices, as PACKAGE.md describes.
-- BriansOmnibus has no page tables, so package 2 runs its own graphics firmware, not Linux. Linux reaches its memory and
-  the BWGFGPU registers through BriansArch's window.
+- Package 2 runs its own graphics firmware. Linux reaches its memory and the BWGFGPU registers through a window on the CPU
+  die. BriansOmnibus can now boot Linux too, which this design does not use.
 - A normal desktop with keyboard and touchpad. A command line is always available.
 - Boot chain: boot ROM, OpenSBI, boot loader, Linux. Boot keys belong to the owner and can be replaced.
 - Embedded-controller firmware is published in this repository once written.

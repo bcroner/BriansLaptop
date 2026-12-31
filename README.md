@@ -4,8 +4,9 @@ A 16-inch laptop with eight processor dies in two packages: the low-power (mobil
 [BriansBonerCores](https://github.com/bcroner/BriansBonerCores), and the CPU and graphics package from
 [BriansChip](https://github.com/bcroner/BriansChip). 256 GB of memory and 16 TB of storage, every module of it replaceable.
 
-**Status: hardware specification v0.2.** The design closes on paper, and the eight dies work together in
-simulation. It cannot be built yet, because none of them has been manufactured. [Open items](docs/OPEN_ITEMS.md) lists what is missing.
+**Status: hardware specification v0.3.** The design closes on paper, and the eight dies work together in
+simulation. It cannot be built yet: none of them has been manufactured, and the graphics die's design is still far too
+slow to drive the screen. [Open items](docs/OPEN_ITEMS.md) lists what is missing.
 
 | | |
 |---|---|
@@ -16,7 +17,7 @@ simulation. It cannot be built yet, because none of them has been manufactured. 
 | Power, both packages | 60 W sustained, 90 W in bursts |
 | Display | 16.0 in, 2560 x 1600, 120 Hz IPS |
 | Battery | 99.5 Wh, legal to fly with |
-| Battery life (estimated) | 9.8 h web and documents, 1.8 h 3D graphics, 1.9 h 3SAT solving |
+| Battery life (estimated) | 11.3 h web and documents, 5.1 h 3D graphics, 1.9 h 3SAT solving |
 | Charging | USB-C, 180 W |
 | Size (estimated) | 356 x 279 x 19.9 mm, about 2.7 kg |
 
