@@ -7,7 +7,7 @@
 | Package link ends at | BriansArch | BriansRISCV-256 |
 | Dies awake for a web page | 4 | 3 |
 | Package 2 dies, total | 220-540 mm2, guessed | 60-151 mm2, from synthesis |
-| Each graphics die drawing | 12 W, guessed | 0.3 W, from synthesis |
+| Each graphics die drawing | 12 W, guessed | 0.3 W: 0.05 W from synthesis, and room for screen output and uncounted switching |
 | Web and documents | 9.8 h | 11.3 h: 0.4 h from the move, the rest from replacing guesses |
 | 3D graphics | 1.8 h | 5.1 h |
 
