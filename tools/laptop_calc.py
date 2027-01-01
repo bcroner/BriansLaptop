@@ -248,6 +248,9 @@ def open_problems(spec, v):
     out = []
     if v["gfx_clock_mhz"] < need:
         out.append(f"The built-in screen needs BWGFGPU to run at {need:.0f} MHz. As written it can run at about {v['gfx_clock_mhz']} MHz.")
+    elif v["gfx_clock_mhz"] < 1.5 * need:
+        out.append(f"BWGFGPU's {v['gfx_clock_mhz']} MHz counts cell delays only. The built-in screen needs {need:.0f} MHz, "
+                   f"so wires and clock skew may take {100 - 100 * need / v['gfx_clock_mhz']:.0f}% of each clock period and no more. Not placed or routed yet.")
     return out
 
 
@@ -282,7 +285,7 @@ def report(spec):
          "not measurements: none of the eight dies has been manufactured.", "", "## Design rules", "",
          "| Rule | Result | Value |", "|---|---|---|"]
     L += [f"| {n} | {'pass' if ok else '**FAIL**'} | {d} |" for n, ok, d in checks(spec, v)]
-    L += ["", "## Not possible yet", ""] + [f"- {x}" for x in open_problems(spec, v)]
+    L += ["", "## Not proven yet", ""] + [f"- {x}" for x in open_problems(spec, v)]
     L += ["", "## Power and battery life", "",
           "Watts. \"From battery\" includes conversion loss.", "",
           "| Use | Logic | L3 | Memory | Links | Drives | Screen | Other | From battery | Battery life |",

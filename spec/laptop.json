@@ -1,6 +1,6 @@
 {
  "name": "BriansLaptop",
- "version": "0.3",
+ "version": "0.4",
  "params": {
   "package_sustained_w": {
    "value": 60,
@@ -383,10 +383,10 @@
    "note": "hinge set 29 mm in from the back edge"
   },
   "gfx_clock_mhz": {
-   "value": 8,
+   "value": 671,
    "unit": "MHz",
    "basis": "package-spec",
-   "note": "what BWGFGPU could run at as written: its rasteriser divides in one cycle (BriansChip docs/PACKAGE2_SIZE.md)"
+   "note": "the slowest BWGFGPU block, from cell delays alone; wires will lower it (BriansChip docs/PACKAGE2_SIZE.md)"
   }
  },
  "dies": {

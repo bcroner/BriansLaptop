@@ -9,9 +9,11 @@ Ordered by what blocks the most.
    single exposure can make. This is data-centre-class silicon, and will cost accordingly. Package 2's dies have
    been through synthesis: about 24 mm2 each, nearly all of it memory and PCIe interfaces.
    *Next step:* synthesise package 1's dies the same way.
-2. **The graphics die is about 70 times too slow.** The built-in screen needs BWGFGPU to run at 541 MHz. As written it could run at
-   about 8 MHz: its rasteriser does 86 divisions of 96-bit numbers in a single clock cycle. Its shader cores (about 170 MHz)
-   come next. *Next step:* divide over many cycles in BWGFGPU, then synthesise again.
+2. **The graphics die meets its clock only on paper.** The built-in screen needs BWGFGPU to run at 541 MHz. Its slowest block
+   now allows about 671 MHz, counting cell delays alone: wires, clock skew and memories are left out, and nothing has been
+   placed or routed. A triangle also costs about 100 clocks to set up, so scenes of many small triangles draw 8-19% slower than
+   before. *Next step:* place and route BWGFGPU. BriansOmnibus's interrupt controller (487 MHz) is the slowest block in package 2.
+   *Closed since v0.3:* the rasteriser's single-cycle divisions (8 MHz) and the shader cores' long paths (about 150 MHz).
    *Closed since v0.2:* the package link moved to the CPU die, so a screen keeps three dies awake, not four.
 3. **No USB or low-speed I/O.** None of the chip repositories contains USB, I2C or SPI. The laptop assumes a separate
    I/O hub over PCIe. *Closed since v0.1:* BWGFGPU drives the screens, so no display controller has to be found.

@@ -1,5 +1,24 @@
 # Changes
 
+## v0.4: the graphics die can reach its screen clock
+
+| | v0.3 | v0.4 |
+|---|---|---|
+| BWGFGPU's highest clock, cell delays only | 8 MHz | 671 MHz (541 needed) |
+| BWGFGPU logic | 0.49 mm2 | 0.11 mm2: 86 large dividers became small ones that take many clocks |
+| BriansOmnibus | `pipelined-fpu` | `omnibus-linux-pmp-timing`: memory protection, shorter paths; slowest block now its interrupt controller, 487 MHz |
+| Package 2 dies, battery life, power | | unchanged: the dies are nearly all interfaces |
+
+Lessons:
+
+- **Keep a bit-exact record before rewriting arithmetic.** 27 pictures from the old rasteriser were stored as checksums; the new
+  one matches all of them, and a deliberately wrong step changed 25.
+- **A test can pass because the design checks too little.** The newest BriansOmnibus enforces memory protection; a test that
+  turned paging on without granting memory had passed on the older core and failed on this one.
+- **A clean merge is not a correct one.** The new BriansOmnibus blocks assumed 4 GB of memory where these dies have 32 GB. Nothing
+  conflicted; the assumption had to be looked for.
+- **Count multipliers in timing.** The v0.3 estimate left them out and made the shader cores look faster (170 MHz) than they were (150).
+
 ## v0.3: package link on the CPU die, package 2 measured
 
 | | v0.2 | v0.3 |

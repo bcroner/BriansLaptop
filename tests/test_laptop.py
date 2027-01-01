@@ -92,8 +92,9 @@ class Laptop(unittest.TestCase):
         self.assertEqual(self.spec["modes"]["Web and documents"]["awake"], ["CPU", "OMNI0", "GFX0"])
 
     def test_the_slow_graphics_die_is_reported(self):
-        self.assertEqual(len(lc.open_problems(self.spec, self.v)), 1)
-        self.assertEqual(lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=600)), [])
+        self.assertIn("As written", lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=8))[0])
+        self.assertIn("cell delays only", lc.open_problems(self.spec, self.v)[0])           # fast enough, without wires
+        self.assertEqual(lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=900)), [])
 
     def test_inputs_are_labelled(self):
         for key, p in self.spec["params"].items():

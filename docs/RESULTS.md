@@ -23,9 +23,9 @@ not measurements: none of the eight dies has been manufactured.
 | Web and documents: 8 hours or more | pass | 11.3 h |
 | Closed thickness 20 mm or less | pass | 19.9 mm |
 
-## Not possible yet
+## Not proven yet
 
-- The built-in screen needs BWGFGPU to run at 541 MHz. As written it can run at about 8 MHz.
+- BWGFGPU's 671 MHz counts cell delays only. The built-in screen needs 541 MHz, so wires and clock skew may take 19% of each clock period and no more. Not placed or routed yet.
 
 ## Power and battery life
 

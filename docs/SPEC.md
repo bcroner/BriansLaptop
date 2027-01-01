@@ -1,4 +1,4 @@
-# BriansLaptop specification v0.3
+# BriansLaptop specification v0.4
 
 Calculated values come from [RESULTS.md](RESULTS.md). Source numbers (S1 and so on) are listed at the end.
 
@@ -57,8 +57,9 @@ life: one 2026 16-inch laptop tested with both ran 26.6 hours with IPS and 10.3 
   600 MHz that HDMI 2.0 parts accept (S11), so an HDMI-to-eDP bridge chip can sit between them. At this resolution
   120 Hz is close to the most one output can do.
 - The external screen can be up to 4K at 60 Hz (594 MHz).
-- **Not possible yet:** BWGFGPU as written could run at about 8 MHz, not 541, because its rasteriser does 96-bit divisions in a
-  single cycle ([PACKAGE2_SIZE.md](https://github.com/bcroner/BriansChip/blob/second-package/docs/PACKAGE2_SIZE.md)).
+- BWGFGPU's slowest block allows about 671 MHz by cell delays alone, against the 541 needed, since its rasteriser, shader cores
+  and ray tracer were changed to divide and multiply over several clocks. Wires are not counted yet
+  ([PACKAGE2_SIZE.md](https://github.com/bcroner/BriansChip/blob/second-package/docs/PACKAGE2_SIZE.md)).
 - Frames are drawn in windows of up to 128 x 128 pixels, 260 for a full screen. The driver splits them between
   the two GPUs in 3D use.
 
