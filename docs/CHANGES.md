@@ -1,5 +1,22 @@
 # Changes
 
+## v0.5: the graphics die's clock, with wires
+
+| | v0.4 | v0.5 |
+|---|---|---|
+| BWGFGPU's highest clock | 671 MHz, cell delays only | 573 MHz, placed and globally routed (541 needed) |
+| Spare | 19% for everything not counted | 6% for detailed routing, wires between blocks, slow corner |
+| Clocks to draw, against the GPU before rework | 8-19% more | 21-43% more |
+| External screen | 4K at 60 Hz | 2560 x 1440 at 60 Hz or 4K at 30 Hz for now: 4K at 60 Hz needs 594 MHz |
+| Sizes, battery life, power | | unchanged |
+
+Lessons:
+
+- **Cells-only timing was wrong by a third to a half.** With wires the rasteriser and ray tracer missed by 0.5-0.7 ns. The 19%
+  v0.4 allowed for wires was not enough; the blocks had to be reworked.
+- **The worst paths were control, not arithmetic.** One start wire to 5,800 registers cost more than any multiplier.
+- **A pass within the noise is not a pass.** The same block moved 200 ps between runs; it was reworked until the margin was larger.
+
 ## v0.4: the graphics die can reach its screen clock
 
 | | v0.3 | v0.4 |

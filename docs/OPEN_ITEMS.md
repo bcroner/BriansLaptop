@@ -9,11 +9,14 @@ Ordered by what blocks the most.
    single exposure can make. This is data-centre-class silicon, and will cost accordingly. Package 2's dies have
    been through synthesis: about 24 mm2 each, nearly all of it memory and PCIe interfaces.
    *Next step:* synthesise package 1's dies the same way.
-2. **The graphics die meets its clock only on paper.** The built-in screen needs BWGFGPU to run at 541 MHz. Its slowest block
-   now allows about 671 MHz, counting cell delays alone: wires, clock skew and memories are left out, and nothing has been
-   placed or routed. A triangle also costs about 100 clocks to set up, so scenes of many small triangles draw 8-19% slower than
-   before. *Next step:* place and route BWGFGPU. BriansOmnibus's interrupt controller (487 MHz) is the slowest block in package 2.
-   *Closed since v0.3:* the rasteriser's single-cycle divisions (8 MHz) and the shader cores' long paths (about 150 MHz).
+2. **The graphics die meets its clock with 6% to spare.** The built-in screen needs BWGFGPU at 541 MHz. Placed and globally
+   routed on an open 7 nm library, its slowest block (the ray tracer) allows about 573 MHz. Not yet done: detailed routing of
+   the large blocks, the GPU as one piece with the wires between blocks, and a slow corner, which usually costs more than 6%.
+   The price was clocks: drawing takes 21-43% more of them than before the GPU was reworked, most where rays are traced.
+   An external 4K screen at 60 Hz needs 594 MHz, which 573 does not reach: 2560 x 1440 at 60 Hz or 4K at 30 Hz until it does.
+   *Next step:* place BWGFGPU whole, at a slow corner; then BriansOmnibus, whose interrupt controller (487 MHz before wires)
+   is the slowest block in package 2.
+   *Closed since v0.4:* cells-only timing. The first routed rasteriser and ray tracer missed the clock by 0.5-0.7 ns and were reworked.
    *Closed since v0.2:* the package link moved to the CPU die, so a screen keeps three dies awake, not four.
 3. **No USB or low-speed I/O.** None of the chip repositories contains USB, I2C or SPI. The laptop assumes a separate
    I/O hub over PCIe. *Closed since v0.1:* BWGFGPU drives the screens, so no display controller has to be found.

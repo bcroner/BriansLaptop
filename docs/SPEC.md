@@ -1,4 +1,4 @@
-# BriansLaptop specification v0.4
+# BriansLaptop specification v0.5
 
 Calculated values come from [RESULTS.md](RESULTS.md). Source numbers (S1 and so on) are listed at the end.
 
@@ -56,10 +56,10 @@ life: one 2026 16-inch laptop tested with both ran 26.6 hours with IPS and 10.3 
 - BWGFGPU sends DVI-style TMDS, one 24-bit pixel per clock. The built-in screen needs a 541 MHz pixel clock, inside the
   600 MHz that HDMI 2.0 parts accept (S11), so an HDMI-to-eDP bridge chip can sit between them. At this resolution
   120 Hz is close to the most one output can do.
-- The external screen can be up to 4K at 60 Hz (594 MHz).
-- BWGFGPU's slowest block allows about 671 MHz by cell delays alone, against the 541 needed, since its rasteriser, shader cores
-  and ray tracer were changed to divide and multiply over several clocks. Wires are not counted yet
-  ([PACKAGE2_SIZE.md](https://github.com/bcroner/BriansChip/blob/second-package/docs/PACKAGE2_SIZE.md)).
+- The external screen is meant to reach 4K at 60 Hz, which needs 594 MHz. BWGFGPU does not reach that yet (next line), so for now
+  it is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.
+- BWGFGPU's slowest block, placed and globally routed with its wires, allows about 573 MHz against the 541 needed
+  ([TIMING.md](https://github.com/bcroner/BWGFGPU/blob/multi-cycle-raster/docs/TIMING.md)). That is 6% spare at a typical corner.
 - Frames are drawn in windows of up to 128 x 128 pixels, 260 for a full screen. The driver splits them between
   the two GPUs in 3D use.
 

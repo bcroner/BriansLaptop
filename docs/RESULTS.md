@@ -25,7 +25,8 @@ not measurements: none of the eight dies has been manufactured.
 
 ## Not proven yet
 
-- BWGFGPU's 671 MHz counts cell delays only. The built-in screen needs 541 MHz, so wires and clock skew may take 19% of each clock period and no more. Not placed or routed yet.
+- An external 4K screen at 60 Hz needs 594 MHz; BWGFGPU reaches 573. Until it does, an external screen is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.
+- BWGFGPU's three large blocks reach 573 MHz placed and globally routed, each by itself at a typical corner. The built-in screen needs 541 MHz, which leaves 6% for detailed routing, the wires between blocks and a slow corner. A signoff usually wants more.
 
 ## Power and battery life
 

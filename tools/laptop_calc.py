@@ -242,15 +242,22 @@ def checks(spec, v):
     ]
 
 
+EXTERNAL_4K60_MHZ = 594      # the standard 4K timing at 60 Hz
+
+
 def open_problems(spec, v):
     """Things the design needs that its parts cannot do yet. Listed, not failed: the fix is in another repository."""
     need = pixel_clock_mhz(v)
     out = []
+    if v["gfx_clock_mhz"] < EXTERNAL_4K60_MHZ:
+        out.append(f"An external 4K screen at 60 Hz needs {EXTERNAL_4K60_MHZ} MHz; BWGFGPU reaches {v['gfx_clock_mhz']}. "
+                   "Until it does, an external screen is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.")
     if v["gfx_clock_mhz"] < need:
         out.append(f"The built-in screen needs BWGFGPU to run at {need:.0f} MHz. As written it can run at about {v['gfx_clock_mhz']} MHz.")
-    elif v["gfx_clock_mhz"] < 1.5 * need:
-        out.append(f"BWGFGPU's {v['gfx_clock_mhz']} MHz counts cell delays only. The built-in screen needs {need:.0f} MHz, "
-                   f"so wires and clock skew may take {100 - 100 * need / v['gfx_clock_mhz']:.0f}% of each clock period and no more. Not placed or routed yet.")
+    elif v["gfx_clock_mhz"] < 1.2 * need:
+        out.append(f"BWGFGPU's three large blocks reach {v['gfx_clock_mhz']} MHz placed and globally routed, each by itself at a typical corner. "
+                   f"The built-in screen needs {need:.0f} MHz, which leaves {100 - 100 * need / v['gfx_clock_mhz']:.0f}% for detailed routing, "
+                   "the wires between blocks and a slow corner. A signoff usually wants more.")
     return out
 
 
