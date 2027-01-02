@@ -1,5 +1,21 @@
 # Changes
 
+## v0.6: the graphics die as a whole, at its slow corner
+
+| | v0.5 | v0.6 |
+|---|---|---|
+| What was timed | three blocks, each alone | the whole GPU: those blocks, a stand-in memory and the rest, placed together |
+| Typical corner | 573 MHz (slowest block) | 539 MHz (541 needed) |
+| Slow corner, regular cells | not measured | 375 MHz: the built-in screen at about 83 Hz |
+| Sizes, battery life, power | | unchanged |
+
+Lessons:
+
+- **v0.5's "6% spare" was at a typical corner.** The slow corner is 1.44 times slower. The spec now quotes the slow corner.
+- **The whole is slower than its parts.** Blocks that met the clock alone were late on reset and settings that cross a millimetre;
+  each now keeps its own copy.
+- **Where things sit matters as much as what they are.** Moving the shader cores under the memory's pins recovered 0.24 ns.
+
 ## v0.5: the graphics die's clock, with wires
 
 | | v0.4 | v0.5 |

@@ -9,14 +9,15 @@ Ordered by what blocks the most.
    single exposure can make. This is data-centre-class silicon, and will cost accordingly. Package 2's dies have
    been through synthesis: about 24 mm2 each, nearly all of it memory and PCIe interfaces.
    *Next step:* synthesise package 1's dies the same way.
-2. **The graphics die meets its clock with 6% to spare.** The built-in screen needs BWGFGPU at 541 MHz. Placed and globally
-   routed on an open 7 nm library, its slowest block (the ray tracer) allows about 573 MHz. Not yet done: detailed routing of
-   the large blocks, the GPU as one piece with the wires between blocks, and a slow corner, which usually costs more than 6%.
-   The price was clocks: drawing takes 21-43% more of them than before the GPU was reworked, most where rays are traced.
-   An external 4K screen at 60 Hz needs 594 MHz, which 573 does not reach: 2560 x 1440 at 60 Hz or 4K at 30 Hz until it does.
-   *Next step:* place BWGFGPU whole, at a slow corner; then BriansOmnibus, whose interrupt controller (487 MHz before wires)
-   is the slowest block in package 2.
-   *Closed since v0.4:* cells-only timing. The first routed rasteriser and ray tracer missed the clock by 0.5-0.7 ns and were reworked.
+2. **At its slow corner the graphics die drives the built-in screen at about 83 Hz, not 120.** Placed whole on an open 7 nm
+   library, BWGFGPU reaches 539 MHz at a typical corner (541 needed: on target, nothing spare) and 375 MHz at the slow corner
+   with regular cells. The shader core rebuilt in the fastest cells matched its typical speed at the slow corner; the rasteriser
+   and ray tracer were not tried, and those cells leak far more. Not in these numbers: a real 2 MB memory (a stand-in was used),
+   global and detailed routing of the whole GPU, and its paths to the outside, two of which miss.
+   An external 4K screen at 60 Hz needs 594 MHz: 2560 x 1440 at 60 Hz or 4K at 30 Hz until BWGFGPU reaches that.
+   *Next step, one of:* the fastest cells in the two large blocks (and their leakage into the battery figures); a second clock for
+   memory reads and deeper steps in the ray tracer; or a 90 Hz panel.
+   *Closed since v0.5:* the GPU as one piece and the slow corner, both measured.
    *Closed since v0.2:* the package link moved to the CPU die, so a screen keeps three dies awake, not four.
 3. **No USB or low-speed I/O.** None of the chip repositories contains USB, I2C or SPI. The laptop assumes a separate
    I/O hub over PCIe. *Closed since v0.1:* BWGFGPU drives the screens, so no display controller has to be found.

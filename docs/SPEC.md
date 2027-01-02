@@ -1,4 +1,4 @@
-# BriansLaptop specification v0.5
+# BriansLaptop specification v0.6
 
 Calculated values come from [RESULTS.md](RESULTS.md). Source numbers (S1 and so on) are listed at the end.
 
@@ -58,8 +58,9 @@ life: one 2026 16-inch laptop tested with both ran 26.6 hours with IPS and 10.3 
   120 Hz is close to the most one output can do.
 - The external screen is meant to reach 4K at 60 Hz, which needs 594 MHz. BWGFGPU does not reach that yet (next line), so for now
   it is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.
-- BWGFGPU's slowest block, placed and globally routed with its wires, allows about 573 MHz against the 541 needed
-  ([TIMING.md](https://github.com/bcroner/BWGFGPU/blob/multi-cycle-raster/docs/TIMING.md)). That is 6% spare at a typical corner.
+- Placed whole on an open 7 nm library, BWGFGPU reaches about 539 MHz at a typical corner against the 541 needed, and 375 MHz at its
+  slow corner with regular cells: 2560 x 1600 at about 83 Hz, not 120
+  ([TIMING.md](https://github.com/bcroner/BWGFGPU/blob/multi-cycle-raster/docs/TIMING.md)). The panel is still specified at 120 Hz.
 - Frames are drawn in windows of up to 128 x 128 pixels, 260 for a full screen. The driver splits them between
   the two GPUs in 3D use.
 

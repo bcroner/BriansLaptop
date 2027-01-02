@@ -253,7 +253,10 @@ def open_problems(spec, v):
         out.append(f"An external 4K screen at 60 Hz needs {EXTERNAL_4K60_MHZ} MHz; BWGFGPU reaches {v['gfx_clock_mhz']}. "
                    "Until it does, an external screen is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.")
     if v["gfx_clock_mhz"] < need:
-        out.append(f"The built-in screen needs BWGFGPU to run at {need:.0f} MHz. As written it can run at about {v['gfx_clock_mhz']} MHz.")
+        hz = v["display_hz"] * v["gfx_clock_mhz"] / need
+        out.append(f"The built-in screen needs BWGFGPU at {need:.0f} MHz for {v['display_hz']} Hz. Placed whole on an open 7 nm library it reaches "
+                   f"{v['gfx_clock_mhz']} MHz at its slow corner with regular cells: about {hz:.0f} Hz. At a typical corner it reaches 539 MHz, "
+                   "and the one block tried in the fastest cells made up the difference, at the price of leakage.")
     elif v["gfx_clock_mhz"] < 1.2 * need:
         out.append(f"BWGFGPU's three large blocks reach {v['gfx_clock_mhz']} MHz placed and globally routed, each by itself at a typical corner. "
                    f"The built-in screen needs {need:.0f} MHz, which leaves {100 - 100 * need / v['gfx_clock_mhz']:.0f}% for detailed routing, "

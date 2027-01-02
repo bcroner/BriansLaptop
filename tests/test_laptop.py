@@ -92,8 +92,8 @@ class Laptop(unittest.TestCase):
         self.assertEqual(self.spec["modes"]["Web and documents"]["awake"], ["CPU", "OMNI0", "GFX0"])
 
     def test_the_slow_graphics_die_is_reported(self):
-        self.assertIn("As written", lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=8))[-1])
-        self.assertIn("slow corner", lc.open_problems(self.spec, self.v)[-1])
+        self.assertIn("slow corner with regular cells", lc.open_problems(self.spec, self.v)[-1])
+        self.assertIn("slow corner. A signoff", lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=573))[-1])
         self.assertIn("4K", lc.open_problems(self.spec, self.v)[0])               # fast enough, with little to spare
         self.assertEqual(lc.open_problems(self.spec, dict(self.v, gfx_clock_mhz=900)), [])
 

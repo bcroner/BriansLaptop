@@ -25,8 +25,8 @@ not measurements: none of the eight dies has been manufactured.
 
 ## Not proven yet
 
-- An external 4K screen at 60 Hz needs 594 MHz; BWGFGPU reaches 573. Until it does, an external screen is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.
-- BWGFGPU's three large blocks reach 573 MHz placed and globally routed, each by itself at a typical corner. The built-in screen needs 541 MHz, which leaves 6% for detailed routing, the wires between blocks and a slow corner. A signoff usually wants more.
+- An external 4K screen at 60 Hz needs 594 MHz; BWGFGPU reaches 375. Until it does, an external screen is limited to 2560 x 1440 at 60 Hz or 4K at 30 Hz.
+- The built-in screen needs BWGFGPU at 541 MHz for 120 Hz. Placed whole on an open 7 nm library it reaches 375 MHz at its slow corner with regular cells: about 83 Hz. At a typical corner it reaches 539 MHz, and the one block tried in the fastest cells made up the difference, at the price of leakage.
 
 ## Power and battery life
 
